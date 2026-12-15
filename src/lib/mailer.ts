@@ -42,16 +42,11 @@ export async function sendMail(mail: SendMailProps) {
 
   const { email, subject, text, html } = validateEmail.data
 
-  let isVerified: boolean
+  // No transporter.verify() first: it opens and authenticates a separate SMTP connection
+  // on every message. sendMail already rejects on connection or auth errors (EAUTH,
+  // ECONNECTION, ...), so the catch below covers them.
+  let info: SMTPTransport.SentMessageInfo
   try {
-    isVerified = await transporter.verify()
-  } catch (error) {
-    handleError(error, 'Something Went Wrong')
-    return
-  }
-
-  let info: SMTPTransport.SentMessageInfo | undefined
-  if (isVerified) {
     info = await transporter.sendMail({
       from: email,
       to: SITE_MAIL_RECEIVER,
@@ -59,9 +54,13 @@ export async function sendMail(mail: SendMailProps) {
       text: text,
       html: html ? html : '',
     })
-    console.warn('Message Sent', info.messageId)
-    console.warn('Mail sent to', SITE_MAIL_RECEIVER)
+  } catch (error) {
+    handleError(error, 'Error sending the contact mail:')
+    return
   }
+
+  console.warn('Message Sent', info.messageId)
+  console.warn('Mail sent to', SITE_MAIL_RECEIVER)
 
   return info
 }
