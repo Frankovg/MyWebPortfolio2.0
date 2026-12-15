@@ -15,6 +15,7 @@ const mockPush = jest.fn();
 jest.mock('next/navigation', () => ({
   useRouter: () => ({
     push: mockPush,
+    refresh: jest.fn(),
   }),
   usePathname: () => '/home',
 }));
@@ -27,6 +28,7 @@ jest.mock('@/lib/auth-client', () => ({
   useSession: () => mockUseSession(),
   authClient: {
     useSession: () => mockUseSession(),
+    signOut: jest.fn(),
   },
 }));
 
@@ -52,10 +54,6 @@ jest.mock('@/stores/use-downloads-store', () => ({
     };
     return selector ? selector(state) : state;
   },
-}));
-
-jest.mock('@/actions/user-actions', () => ({
-  logOut: jest.fn(),
 }));
 
 describe('Navbar', () => {

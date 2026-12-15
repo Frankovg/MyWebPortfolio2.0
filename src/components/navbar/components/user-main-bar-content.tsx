@@ -1,10 +1,11 @@
 'use client'
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 
-import { logOut } from "@/actions/user-actions";
 import Overlay from "@/components/primitives/overlay";
+import { authClient } from "@/lib/auth-client";
 
 type UserMainBarContentProps = {
   isLogged: boolean;
@@ -13,6 +14,18 @@ type UserMainBarContentProps = {
 
 export const UserMainBarContent = ({ isLogged, isAdmin }: UserMainBarContentProps) => {
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
+
+  // Sign out through the auth client (not a Server Action) so the client-side
+  // session store used by useSession() is updated and the bar re-renders,
+  // even when we are already on /home and nothing remounts.
+  const handleLogout = () => {
+    startTransition(async () => {
+      await authClient.signOut();
+      router.push('/home');
+      router.refresh();
+    });
+  };
 
   const hoverStyle = "hover:underline";
   const wrapperStyle = "space-x-2.5 flex";
@@ -46,11 +59,7 @@ export const UserMainBarContent = ({ isLogged, isAdmin }: UserMainBarContentProp
         </Link>
         <button
           className={hoverStyle}
-          onClick={async () => {
-            startTransition(async () => {
-              await logOut();
-            });
-          }}
+          onClick={handleLogout}
         >
           <span>Logout</span>
         </button>
