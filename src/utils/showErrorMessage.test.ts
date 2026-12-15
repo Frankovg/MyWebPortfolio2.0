@@ -13,14 +13,10 @@ jest.mock("sonner", () => ({
 
 const originalConsoleError = console.error;
 const originalConsoleWarn = console.warn;
-const originalNodeEnv = process.env.NODE_ENV;
-
-const setNodeEnv = (value: string) => {
-  Object.defineProperty(process.env, "NODE_ENV", {
-    value,
-    writable: true,
-    configurable: true,
-  });
+// process.env ignores Object.defineProperty inside the Jest sandbox, so replace
+// the whole env object; `restoreMocks: true` restores it before each test.
+const setNodeEnv = (value: NodeJS.ProcessEnv['NODE_ENV']) => {
+  jest.replaceProperty(process, 'env', { ...process.env, NODE_ENV: value });
 };
 
 describe("showErrorMessage", () => {
@@ -34,7 +30,6 @@ describe("showErrorMessage", () => {
   afterAll(() => {
     console.error = originalConsoleError;
     console.warn = originalConsoleWarn;
-    setNodeEnv(originalNodeEnv || "test");
   });
 
   it("should show warning toast and log warning for sample actions", () => {

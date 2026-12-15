@@ -29,17 +29,14 @@ import { sleep } from '@/lib/utils';
 import { logIn, logOut } from '../user-actions';
 
 describe('User Actions', () => {
-  const originalEnv = process.env.NODE_ENV;
+  // process.env ignores Object.defineProperty inside the Jest sandbox, so replace
+  // the whole env object; `restoreMocks: true` restores it before each test.
+  const setNodeEnv = (value: NodeJS.ProcessEnv['NODE_ENV']) => {
+    jest.replaceProperty(process, 'env', { ...process.env, NODE_ENV: value });
+  };
 
   beforeEach(() => {
     jest.clearAllMocks();
-  });
-
-  afterAll(() => {
-    Object.defineProperty(process.env, 'NODE_ENV', {
-      value: originalEnv,
-      writable: true,
-    });
   });
 
   describe('logIn', () => {
@@ -155,10 +152,7 @@ describe('User Actions', () => {
 
     describe('Development mode behavior', () => {
       it('should call sleep in development mode', async () => {
-        Object.defineProperty(process.env, 'NODE_ENV', {
-          value: 'development',
-          writable: true,
-        });
+        setNodeEnv('development');
 
         const formData = new FormData();
         formData.append('email', 'test@example.com');
@@ -172,10 +166,7 @@ describe('User Actions', () => {
       });
 
       it('should not call sleep in production mode', async () => {
-        Object.defineProperty(process.env, 'NODE_ENV', {
-          value: 'production',
-          writable: true,
-        });
+        setNodeEnv('production');
 
         const formData = new FormData();
         formData.append('email', 'test@example.com');
@@ -219,10 +210,7 @@ describe('User Actions', () => {
 
     describe('Development mode behavior', () => {
       it('should call sleep in development mode', async () => {
-        Object.defineProperty(process.env, 'NODE_ENV', {
-          value: 'development',
-          writable: true,
-        });
+        setNodeEnv('development');
 
         mockSignOut.mockResolvedValue(undefined);
 
@@ -232,10 +220,7 @@ describe('User Actions', () => {
       });
 
       it('should not call sleep in production mode', async () => {
-        Object.defineProperty(process.env, 'NODE_ENV', {
-          value: 'production',
-          writable: true,
-        });
+        setNodeEnv('production');
 
         mockSignOut.mockResolvedValue(undefined);
 
