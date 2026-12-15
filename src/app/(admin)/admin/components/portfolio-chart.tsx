@@ -2,16 +2,16 @@
 
 import { useMemo } from 'react'
 
-import { type ICategoryWithProjectsAdmin } from '@/lib/types'
+import { type CategoryProjectCount } from '@/lib/types'
 
 import { HorizontalBarChartCard } from './horizontal-bar-chart-card'
 
-export function PortfolioChart({ categories }: { categories: ICategoryWithProjectsAdmin[] }) {
+export function PortfolioChart({ categories }: { categories: CategoryProjectCount[] }) {
   const items = useMemo(
     () =>
       categories.map((category) => ({
         label: category.name,
-        value: category.projects.length,
+        value: category.projectCount,
       })),
     [categories],
   )

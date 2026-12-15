@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 
-import type { ICategoryWithProjectsAdmin } from '@/lib/types'
+import type { CategoryProjectCount } from '@/lib/types'
 
 const PortfolioChart = dynamic(
   () =>
@@ -12,7 +12,7 @@ const PortfolioChart = dynamic(
   { ssr: false },
 )
 
-function PortfolioChartLoader({ categories }: { categories: ICategoryWithProjectsAdmin[] }) {
+function PortfolioChartLoader({ categories }: { categories: CategoryProjectCount[] }) {
   return <PortfolioChart categories={categories} />
 }
 
