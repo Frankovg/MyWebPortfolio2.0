@@ -53,9 +53,9 @@ pnpm prisma studio       # Visual DB editor (port 5555)
 **Validations**: Zod schemas centralized in `src/lib/validations.ts`. Shared between server actions and client forms.
 
 **Auth**: BetterAuth with email/password. User model has `isAdmin` and `isActive` flags. Route protection has two layers:
-- `src/proxy.ts` — Next.js 16 proxy (replaces middleware). Redirects unauthenticated users away from `/admin` and logged-in users away from `/login`.
-- `src/lib/check-auth.ts` — returns session for server components (used in layouts to pass session to Navbar)
-- `src/lib/server-utils-admin.ts` — `checkAuth()` redirects unauthenticated users (used in admin data queries)
+- `src/proxy.ts` — Next.js 16 proxy (replaces middleware). Optimistic, cookie-only check (`getSessionCookie`, no DB query): redirects visitors without a session cookie away from `/admin`. It does not validate the session.
+- `src/lib/check-auth.ts` — the real check: returns the session, or `null` if it is missing, revoked or the account is inactive. Reads the DB (bypasses BetterAuth's `cookieCache`) and is wrapped in React `cache()`, so one lookup per request. Used by server actions and by the `/login` page (redirects logged-in users to `/admin`).
+- `src/lib/server-utils-admin.ts` — `checkAuth()` reuses the cached lookup and redirects to `/login` when there is no valid session (used in the admin layout and data queries)
 
 **Images**: Remote images from Cloudinary (`res.cloudinary.com`) and Google Drive are configured in `next.config.ts`.
 
