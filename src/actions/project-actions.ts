@@ -125,8 +125,11 @@ export async function editProject(
     }
   }
 
+  let found: boolean
   try {
-    await prisma.$transaction(async (tx) => {
+    // The transaction reports whether the project exists: a value returned from inside the
+    // callback never reaches the client, so the "not found" case is handled below
+    found = await prisma.$transaction(async (tx) => {
       const originalProject = await tx.project.findUnique({
         where: {
           id: validatedProjectId.data,
@@ -139,9 +142,7 @@ export async function editProject(
       })
 
       if (!originalProject) {
-        return {
-          message: 'Project not found.',
-        }
+        return false
       }
 
       const galleryForComparison = originalProject.gallery.map((item) => ({
@@ -217,11 +218,18 @@ export async function editProject(
         },
         data: updateData,
       })
+      return true
     })
   } catch (error) {
     handleError(error, 'Error editing project:')
     return {
       message: 'Could not edit project.',
+    }
+  }
+
+  if (!found) {
+    return {
+      message: 'Project not found.',
     }
   }
 

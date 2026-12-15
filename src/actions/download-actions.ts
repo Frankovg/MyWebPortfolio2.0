@@ -76,8 +76,11 @@ export async function editFile(downloadId: string, download: DownloadEssentials)
     }
   }
 
+  let found: boolean
   try {
-    await prisma.$transaction(async (tx) => {
+    // The transaction reports whether the file exists: a value returned from inside the
+    // callback never reaches the client, so the "not found" case is handled below
+    found = await prisma.$transaction(async (tx) => {
       const originalFile = await tx.download.findUnique({
         where: {
           id: validatedDownloadId.data,
@@ -85,9 +88,7 @@ export async function editFile(downloadId: string, download: DownloadEssentials)
       })
 
       if (!originalFile) {
-        return {
-          message: 'Download not found.',
-        }
+        return false
       }
 
       const updateData = {
@@ -100,11 +101,18 @@ export async function editFile(downloadId: string, download: DownloadEssentials)
         },
         data: updateData,
       })
+      return true
     })
   } catch (error) {
     handleError(error, 'Error editing the file:')
     return {
       message: 'Could not edit the file.',
+    }
+  }
+
+  if (!found) {
+    return {
+      message: 'Download not found.',
     }
   }
 
