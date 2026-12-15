@@ -99,13 +99,7 @@ export async function editProject(
     }
   }
 
-  const category = await getCategoryById(categoryId)
-  if (!category) {
-    return {
-      message: 'Category not found.',
-    }
-  }
-
+  // Validate every input before touching the database
   const validatedProjectId = projectIdSchema.safeParse(projectId)
   if (!validatedProjectId.success) {
     return {
@@ -125,16 +119,17 @@ export async function editProject(
     }
   }
 
-  let found: boolean
+  let result: EditProjectTxResult
   try {
-    // The transaction reports whether the project exists: a value returned from inside the
-    // callback never reaches the client, so the "not found" case is handled below
-    found = await prisma.$transaction(async (tx) => {
+    // The transaction reports its outcome: a value returned from inside the callback never
+    // reaches the client, so "not found" and "category mismatch" are handled below
+    result = await prisma.$transaction(async (tx): Promise<EditProjectTxResult> => {
       const originalProject = await tx.project.findUnique({
         where: {
           id: validatedProjectId.data,
         },
         include: {
+          category: { select: { value: true } },
           gallery: true,
           techStack: true,
           roles: true,
@@ -142,7 +137,13 @@ export async function editProject(
       })
 
       if (!originalProject) {
-        return false
+        return { status: 'not_found' }
+      }
+
+      // Editing never moves a project to another category, and the client's optimistic
+      // update is keyed by this category, so it must match the stored one
+      if (originalProject.categoryId !== validateCategoryId.data) {
+        return { status: 'category_mismatch' }
       }
 
       const galleryForComparison = originalProject.gallery.map((item) => ({
@@ -218,7 +219,7 @@ export async function editProject(
         },
         data: updateData,
       })
-      return true
+      return { status: 'ok', categoryValue: originalProject.category.value }
     })
   } catch (error) {
     handleError(error, 'Error editing project:')
@@ -227,17 +228,27 @@ export async function editProject(
     }
   }
 
-  if (!found) {
+  if (result.status === 'not_found') {
     return {
       message: 'Project not found.',
+    }
+  }
+  if (result.status === 'category_mismatch') {
+    return {
+      message: 'Invalid category data.',
     }
   }
 
   revalidateTag(CACHE_TAGS.categories, 'max')
   revalidateTag(CACHE_TAGS.projects, 'max')
   revalidatePath('/', 'layout')
-  redirect(`/admin/portfolio?category=${category.value}`)
+  redirect(`/admin/portfolio?category=${result.categoryValue}`)
 }
+
+type EditProjectTxResult =
+  | { status: 'ok'; categoryValue: string }
+  | { status: 'not_found' }
+  | { status: 'category_mismatch' }
 
 export async function deleteProject(projectId: string) {
   if (process.env.NODE_ENV === 'development') {
