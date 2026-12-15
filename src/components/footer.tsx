@@ -10,7 +10,7 @@ import Logo from "./primitives/logo";
 
 function Footer() {
   const year = new Date().getFullYear();
-  const linkStyles = 'font-normal hover:text-white max-sm:text-lg'
+  const linkStyles = "font-normal hover:text-white max-sm:text-lg";
 
   return (
     <>
@@ -29,10 +29,7 @@ function Footer() {
             </li>
             {FOOTER_LINKS.sections.map((section) => (
               <li className="max-sm:text-center" key={section.href}>
-                <Link
-                  href={section.href || "#"}
-                  className={linkStyles}
-                >
+                <Link href={section.href || "#"} className={linkStyles}>
                   {section.name || ""}
                 </Link>
               </li>
@@ -55,17 +52,29 @@ function Footer() {
               </h6>
             </li>
             {FOOTER_LINKS.letsTalk.map((item, index) => {
-              const linkText = item.name || ""
-              const linkHref = item.href || "#"
+              const linkText = item.name || "";
+              const linkHref = item.href || "#";
               return (
-                <li className="max-sm:text-center" key={item.href ?? `${item.name}-${index}`}>
-                  {item.name.includes('LinkedIn') ? (
-                    <a href={linkHref} target="_blank" rel="noopener noreferrer" className={linkStyles} >{linkText}</a>
+                <li
+                  className="max-sm:text-center"
+                  key={item.href ?? `${item.name}-${index}`}
+                >
+                  {item.name.includes("LinkedIn") ? (
+                    <a
+                      href={linkHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkStyles}
+                    >
+                      {linkText}
+                    </a>
                   ) : (
-                    <Link href={linkHref} className={linkStyles} >{linkText}</Link>
+                    <Link href={linkHref} className={linkStyles}>
+                      {linkText}
+                    </Link>
                   )}
                 </li>
-              )
+              );
             })}
           </ul>
 
@@ -77,10 +86,7 @@ function Footer() {
             </li>
             {FOOTER_LINKS.legals.map((item) => (
               <li className="max-sm:text-center" key={item.href}>
-                <Link
-                  href={item.href || "#"}
-                  className={linkStyles}
-                >
+                <Link href={item.href || "#"} className={linkStyles}>
                   {item.name || ""}
                 </Link>
               </li>
@@ -101,7 +107,7 @@ function Footer() {
         </div>
         <div className="sm:absolute right-4 bottom-2.5">
           <p className="text-center w-full text-xs">
-            Last update: March 2026 | Version: {packageJson.version}
+            Last update: December 2026 | Version: {packageJson.version}
           </p>
         </div>
       </footer>
