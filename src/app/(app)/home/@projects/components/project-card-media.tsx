@@ -17,12 +17,12 @@ export const ProjectCardMedia = ({ website, repository, video }: ProjectCardMedi
   const buttons = useMemo(
     () => [
       {
-        url: website,
+        url: repository,
         icon: <GithubIcon className='size-6 fill-current' aria-hidden='true' />,
         label: 'View repository',
       },
       {
-        url: repository,
+        url: website,
         icon: <ExternalLink className='size-6' aria-hidden='true' />,
         label: 'Visit website',
       },

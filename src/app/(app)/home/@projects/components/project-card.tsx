@@ -2,23 +2,30 @@ import Link from 'next/link'
 
 import ImageWithFallback from '@/components/primitives/image-with-fallback'
 import { FALLBACK_IMG } from '@/lib/constants'
+import { cn } from '@/lib/utils'
 
 import { ProjectCardProps } from '../types/types'
 
 import { ProjectCardMedia } from './project-card-media'
 
-function ProjectCard({ project }: ProjectCardProps) {
+function ProjectCard({ project, showCategoryBadge = false, className }: ProjectCardProps) {
   const techStackString = project.techStack.map((tech) => tech.name).join(', ')
   return (
     <Link
       href={`/project/${project.slug}`}
-      className='
-        group w-full h-full flex flex-col justify-between overflow-hidden p-2 rounded-sm shadow-background 
-        border border-solid border-darkPrimary transition-all duration-300 ease-in-out 
-        hover:bg-background hover:scale-[1.005] hover:shadow-lg
-      '
+      className={cn(
+        `group w-full h-full flex flex-col justify-between overflow-hidden p-2 rounded-sm shadow-background
+        border border-solid border-darkPrimary transition-all duration-300 ease-in-out
+        hover:bg-background hover:scale-[1.005] hover:shadow-lg`,
+        className,
+      )}
     >
       <div className='relative w-full min-h-62.5'>
+        {showCategoryBadge && (
+          <span className='absolute top-2 left-2 z-10 rounded-sm bg-background/85 px-2 py-1 text-xs text-primary backdrop-blur-sm'>
+            {project.categoryName}
+          </span>
+        )}
         <ProjectCardMedia
           website={project.websiteUrl}
           repository={project.repository}

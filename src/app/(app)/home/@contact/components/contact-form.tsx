@@ -65,6 +65,8 @@ function ContactForm() {
       if (response?.messageId) {
         reset()
         toast.success('Message submitted successfully')
+      } else if (response?.error === 'invalid_data') {
+        toast.error('Please review the form fields and try again.')
       } else if (response?.error === 'turnstile_failed') {
         toast.error('Verification failed. Please try again.')
       } else {
