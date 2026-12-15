@@ -22,11 +22,18 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
   const [height, setHeight] = useState(0);
 
   useEffect(() => {
-    if (ref.current) {
-      const rect = ref.current.getBoundingClientRect();
-      setHeight(rect.height);
-    }
-  }, [ref]);
+    const element = ref.current;
+    if (!element) return;
+
+    // Keep the line in sync when fonts, images or the viewport change the height
+    // getBoundingClientRect includes the bottom padding, unlike contentRect
+    const observer = new ResizeObserver(() => {
+      setHeight(element.getBoundingClientRect().height);
+    });
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
