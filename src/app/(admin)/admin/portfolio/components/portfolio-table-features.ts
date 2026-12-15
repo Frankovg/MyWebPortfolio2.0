@@ -2,10 +2,11 @@ import {
   columnFilteringFeature,
   createFilteredRowModel,
   createSortedRowModel,
-  filterFns,
+  filterFn_equals,
   globalFilteringFeature,
   rowSortingFeature,
-  sortFns,
+  sortFn_alphanumeric,
+  sortFn_text,
   tableFeatures,
 } from '@tanstack/react-table'
 
@@ -16,9 +17,11 @@ export const portfolioTableFeatures = tableFeatures({
   rowSortingFeature,
   filteredRowModel: createFilteredRowModel(),
   sortedRowModel: createSortedRowModel(),
-  // Built-in registries are needed by the 'auto' filter and sort functions.
-  filterFns,
-  sortFns,
+  // Only the built-ins that 'auto' resolves to for these columns:
+  // 'equals' for the boolean 'published' filter, 'alphanumeric'/'text' for string sorting.
+  // The global filter uses a custom function, so it needs no registry entry.
+  filterFns: { equals: filterFn_equals },
+  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
 })
 
 export type PortfolioTableFeatures = typeof portfolioTableFeatures
