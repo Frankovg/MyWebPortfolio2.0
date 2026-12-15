@@ -7,7 +7,8 @@ export async function proxy(request: NextRequest) {
     headers: request.headers,
   })
 
-  const isLoggedIn = !!session?.user
+  // A deactivated account is treated as logged out
+  const isLoggedIn = !!session?.user && session.user.isActive
   const isTryingToAccessAdmin = request.nextUrl.pathname.startsWith('/admin')
   const isTryingToAccessLogin = request.nextUrl.pathname.startsWith('/login')
 

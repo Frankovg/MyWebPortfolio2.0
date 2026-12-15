@@ -8,5 +8,8 @@ export async function checkAuth() {
     headers: await headers(),
   })
 
+  // A deactivated account is treated as logged out
+  if (!session?.user.isActive) return null
+
   return session
 }

@@ -47,6 +47,20 @@ export const auth = betterAuth({
       },
     },
   },
+  databaseHooks: {
+    session: {
+      create: {
+        // Block sign-in for deactivated accounts: returning false aborts session creation
+        before: async (session) => {
+          const user = await prisma.user.findUnique({
+            where: { id: session.userId },
+            select: { isActive: true },
+          })
+          if (!user?.isActive) return false
+        },
+      },
+    },
+  },
   trustedOrigins: [process.env.BETTER_AUTH_URL || 'http://localhost:3000'],
   advanced: {
     ipAddress: {

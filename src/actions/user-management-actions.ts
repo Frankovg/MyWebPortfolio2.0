@@ -44,7 +44,7 @@ export async function activateAccount(userId: User['id'], isActive: boolean) {
   }
 
   try {
-    await prisma.user.update({
+    const updateUser = prisma.user.update({
       where: {
         id: validatedUserId.data,
       },
@@ -52,6 +52,16 @@ export async function activateAccount(userId: User['id'], isActive: boolean) {
         isActive: validatedIsActive.data,
       },
     })
+
+    if (validatedIsActive.data) {
+      await updateUser
+    } else {
+      // Revoke every session of a deactivated account so it is logged out right away
+      await prisma.$transaction([
+        updateUser,
+        prisma.session.deleteMany({ where: { userId: validatedUserId.data } }),
+      ])
+    }
   } catch (error) {
     handleError(error, 'Error editing the account.')
     return {
