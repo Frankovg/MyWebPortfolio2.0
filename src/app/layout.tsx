@@ -7,7 +7,7 @@ import { Toaster } from 'sonner'
 
 import { DownloadsInitializer } from '@/components/downloads-initializer'
 import { ProgressBar } from '@/components/progress-bar'
-import { getDownloadsContent } from '@/lib/server-utils-admin'
+import { getPublicDownloads } from '@/lib/server-utils-public'
 import { cn } from '@/lib/utils'
 
 import type { Download } from '@/generated/prisma/client'
@@ -77,7 +77,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const downloads = await getDownloadsContent().catch((error) => {
+  const downloads = await getPublicDownloads().catch((error) => {
     Sentry.captureException(error)
     return [] as Download[]
   })

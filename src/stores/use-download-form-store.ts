@@ -6,7 +6,7 @@ import { create } from 'zustand'
 import { FALLBACK_IMG } from '@/lib/constants'
 import { Action } from '@/lib/types'
 
-import { useDownloadsStore } from './use-downloads-store'
+import { useAdminDownloadsStore } from './use-admin-downloads-store'
 
 import type { Download } from '@/generated/prisma/client'
 import type { TDownloadForm } from '@/lib/validations'
@@ -104,7 +104,7 @@ export const useDownloadFormStore = create<DownloadFormStore>((set, get) => ({
 
       downloadValues.imageUrl = downloadValues.imageUrl || FALLBACK_IMG
 
-      const { addNewFile, handleEditFile } = useDownloadsStore.getState()
+      const { addNewFile, handleEditFile } = useAdminDownloadsStore.getState()
 
       if (actionType === 'add') {
         await addNewFile(downloadValues)

@@ -78,6 +78,20 @@ export const getProjectBySlug = (slug: Project['slug']) =>
     { revalidate: CACHE_DURATION.projects, tags: [CACHE_TAGS.projects] },
   )()
 
+// Published downloads only: the root layout sends these to every visitor, so
+// unpublished files (and their links) must never be part of this list.
+export const getPublicDownloads = unstable_cache(
+  async () => {
+    const downloads = await prisma.download.findMany({
+      where: { isActive: true },
+      orderBy: { createdAt: 'desc' },
+    })
+    return downloads
+  },
+  ['public-downloads'],
+  { revalidate: CACHE_DURATION.downloads, tags: [CACHE_TAGS.downloads] },
+)
+
 export async function getUserById(id: User['id']) {
   const user = await prisma.user.findUnique({
     where: {

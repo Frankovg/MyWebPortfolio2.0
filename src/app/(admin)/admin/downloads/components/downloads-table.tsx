@@ -9,7 +9,7 @@ import HeaderTable from '@/components/table/header-table'
 import { basicTableFeatures } from '@/components/table/table-features'
 import WrapperTable from '@/components/table/wrapper-table'
 import { Table } from '@/components/ui/table'
-import { useDownloadsStore } from '@/stores/use-downloads-store'
+import { useAdminDownloadsStore } from '@/stores/use-admin-downloads-store'
 
 import { downloadColumns } from './download-columns'
 
@@ -25,7 +25,7 @@ const initialModalState = {
 function DownloadsTable() {
   const [deleteModal, setDeleteModal] = useState(initialModalState)
 
-  const { downloads, handleDeleteFile } = useDownloadsStore()
+  const { downloads, handleDeleteFile } = useAdminDownloadsStore()
 
   const handleCloseDeleteModal = () => {
     setDeleteModal(initialModalState)
