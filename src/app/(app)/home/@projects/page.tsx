@@ -12,15 +12,26 @@ async function Projects() {
 
   if (!categories) throw new Error('Error fetching categories.')
 
-  // Merge DB categories into the home tabs, newest project first.
+  // Merge DB categories into the home tabs, newest project first, keeping only
+  // the fields the cards render (the tabs are passed to a Client Component).
   const tabs: ProjectTab[] = PROJECT_TABS.map(({ categories: values, ...tab }) => ({
     ...tab,
     projects: categories
       .filter((category) => (values as readonly string[]).includes(category.value))
-      .flatMap((category) =>
-        category.projects.map((project) => ({ ...project, categoryName: category.name })),
-      )
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
+      .flatMap((category) => category.projects.map((project) => ({ project, category })))
+      .sort((a, b) => new Date(b.project.date).getTime() - new Date(a.project.date).getTime())
+      .map(({ project, category }) => ({
+        id: project.id,
+        slug: project.slug,
+        title: project.title,
+        shortDescription: project.shortDescription,
+        image: project.image,
+        websiteUrl: project.websiteUrl,
+        repository: project.repository,
+        videoUrl: project.videoUrl,
+        categoryName: category.name,
+        techStack: project.techStack.map(({ name }) => ({ name })),
+      })),
   }))
 
   return (

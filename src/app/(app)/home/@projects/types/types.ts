@@ -1,7 +1,14 @@
-import { IProjectWithTechStack } from '@/lib/types'
+import type { Project, Tech } from '@/generated/prisma/client'
 
-export type ProjectTabItem = IProjectWithTechStack & {
+// Only the fields a project card renders: these objects are serialized into the
+// page payload for every published project, so heavy fields (description, video
+// texts, credits) stay on the server.
+export type ProjectTabItem = Pick<
+  Project,
+  'id' | 'slug' | 'title' | 'shortDescription' | 'image' | 'websiteUrl' | 'repository' | 'videoUrl'
+> & {
   categoryName: string
+  techStack: Pick<Tech, 'name'>[]
 }
 
 export type ProjectTab = {
