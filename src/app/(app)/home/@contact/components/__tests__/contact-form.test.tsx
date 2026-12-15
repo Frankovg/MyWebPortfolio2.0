@@ -19,7 +19,7 @@ jest.mock('next/navigation', () => ({
 }))
 
 jest.mock('@/actions/index', () => ({
-  sendMail: jest.fn(),
+  submitContactForm: jest.fn(),
 }))
 
 jest.mock('sonner', () => mockSonner)
