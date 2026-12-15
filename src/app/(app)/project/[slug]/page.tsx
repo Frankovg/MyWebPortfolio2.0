@@ -1,5 +1,3 @@
-import { Suspense } from 'react'
-
 import Section from '@/components/section'
 import { getCategories } from '@/lib/server-utils-public'
 
@@ -9,7 +7,6 @@ import ProjectChartLoader from './components/project-chart-loader'
 import ProjectMainInfo from './components/project-main-info'
 import ProjectTechStack from './components/project-tech-stack'
 import VideoComponent from './components/video-component'
-import Loading from './loading'
 import { getCachedProject } from './utils/cached-project'
 import { parseCategories } from './utils/parse-categories'
 
@@ -107,20 +104,19 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     websiteUrl: project.websiteUrl,
   }
 
+  // All data is awaited above, so nothing here suspends: loading.tsx covers the wait.
   return (
-    <Suspense fallback={<Loading />}>
-      <Section id={`project-slug:${project.slug}`}>
-        <ProjectBanner image={project.image} />
-        <ProjectMainInfo project={shortProjectInfo} />
-        <div className='600:my-16 w-full'>
-          <div className='w-full flex flex-col max-930:space-y-8 930:flex-row items-top p-0'>
-            <ProjectChartLoader roles={project.roles} />
-            <ProjectTechStack techStack={project.techStack} />
-          </div>
+    <Section id={`project-slug:${project.slug}`}>
+      <ProjectBanner image={project.image} />
+      <ProjectMainInfo project={shortProjectInfo} />
+      <div className='600:my-16 w-full'>
+        <div className='w-full flex flex-col max-930:space-y-8 930:flex-row items-top p-0'>
+          <ProjectChartLoader roles={project.roles} />
+          <ProjectTechStack techStack={project.techStack} />
         </div>
-        {hasVideo && <VideoComponent videoData={videoData} />}
-        <MoreProjects data={moreProjects} />
-      </Section>
-    </Suspense>
+      </div>
+      {hasVideo && <VideoComponent videoData={videoData} />}
+      <MoreProjects data={moreProjects} />
+    </Section>
   )
 }
