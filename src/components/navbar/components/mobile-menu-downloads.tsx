@@ -1,25 +1,25 @@
-'use client';
+'use client'
 
-import { useMemo } from 'react';
+import { useMemo } from 'react'
 
-import ImageWithFallback from '@/components/primitives/image-with-fallback';
-import { Skeleton } from '@/components/ui/skeleton';
-import { FileDown } from '@/icons/lucide';
-import { FALLBACK_IMG } from '@/lib/client-constants';
-import { LANGUAGE_DICTIONARY } from '@/lib/constants';
-import { useDownloadsStore } from '@/stores/use-downloads-store';
+import ImageWithFallback from '@/components/primitives/image-with-fallback'
+import { Skeleton } from '@/components/ui/skeleton'
+import { FileDown } from '@/icons/lucide'
+import { FALLBACK_IMG } from '@/lib/client-constants'
+import { LANGUAGE_DICTIONARY } from '@/lib/constants'
+import { useDownloadsStore } from '@/stores/use-downloads-store'
 
 type MobileMenuDownloadsProps = {
-  onSelect?: VoidFunction;
-};
+  onSelect?: VoidFunction
+}
 
 function getLanguageLabel(language: string) {
-  return LANGUAGE_DICTIONARY[language as keyof typeof LANGUAGE_DICTIONARY] ?? language.toUpperCase();
+  return LANGUAGE_DICTIONARY[language as keyof typeof LANGUAGE_DICTIONARY] ?? language.toUpperCase()
 }
 
 export function MobileMenuDownloads({ onSelect }: MobileMenuDownloadsProps) {
-  const downloads = useDownloadsStore((state) => state.downloads);
-  const isHydrated = useDownloadsStore((state) => state.isHydrated);
+  const downloads = useDownloadsStore((state) => state.downloads)
+  const isHydrated = useDownloadsStore((state) => state.isHydrated)
 
   // Show every active file, English first, so each language version is reachable from the menu
   const activeDownloads = useMemo(
@@ -27,11 +27,15 @@ export function MobileMenuDownloads({ onSelect }: MobileMenuDownloadsProps) {
       downloads
         .filter((file) => file.isActive)
         .sort((a, b) => {
-          if (a.language === b.language) return a.name.localeCompare(b.name);
-          return a.language === 'en' ? -1 : b.language === 'en' ? 1 : a.language.localeCompare(b.language);
+          if (a.language === b.language) return a.name.localeCompare(b.name)
+          return a.language === 'en'
+            ? -1
+            : b.language === 'en'
+              ? 1
+              : a.language.localeCompare(b.language)
         }),
-    [downloads]
-  );
+    [downloads],
+  )
 
   return (
     <section
@@ -62,9 +66,9 @@ export function MobileMenuDownloads({ onSelect }: MobileMenuDownloadsProps) {
       ) : (
         <ul className='space-y-2'>
           {activeDownloads.map((download) => {
-            const language = getLanguageLabel(download.language);
-            const format = download.format?.toUpperCase();
-            const meta = [language, format].filter(Boolean).join(', ');
+            const language = getLanguageLabel(download.language)
+            const format = download.format?.toUpperCase()
+            const meta = [language, format].filter(Boolean).join(', ')
 
             return (
               <li key={download.id}>
@@ -93,10 +97,10 @@ export function MobileMenuDownloads({ onSelect }: MobileMenuDownloadsProps) {
                   </span>
                 </a>
               </li>
-            );
+            )
           })}
         </ul>
       )}
     </section>
-  );
+  )
 }

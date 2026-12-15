@@ -1,15 +1,11 @@
-import Main from "@/components/main"
+import Main from '@/components/main'
 
 type LayoutProps = {
-  children: React.ReactNode,
+  children: React.ReactNode
 }
 
 const Layout = ({ children }: LayoutProps) => {
-  return (
-    <Main>
-      {children}
-    </Main>
-  )
+  return <Main>{children}</Main>
 }
 
 export default Layout

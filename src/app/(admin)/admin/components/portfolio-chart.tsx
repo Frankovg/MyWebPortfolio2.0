@@ -1,29 +1,22 @@
-'use client';
+'use client'
 
-import { useMemo } from 'react';
+import { useMemo } from 'react'
 
-import { type ICategoryWithProjectsAdmin } from '@/lib/types';
+import { type ICategoryWithProjectsAdmin } from '@/lib/types'
 
-import { HorizontalBarChartCard } from './horizontal-bar-chart-card';
+import { HorizontalBarChartCard } from './horizontal-bar-chart-card'
 
-export function PortfolioChart({
-  categories,
-}: {
-  categories: ICategoryWithProjectsAdmin[];
-}) {
+export function PortfolioChart({ categories }: { categories: ICategoryWithProjectsAdmin[] }) {
   const items = useMemo(
     () =>
       categories.map((category) => ({
         label: category.name,
         value: category.projects.length,
       })),
-    [categories]
-  );
+    [categories],
+  )
 
-  const totalProjects = useMemo(
-    () => items.reduce((acc, item) => acc + item.value, 0),
-    [items]
-  );
+  const totalProjects = useMemo(() => items.reduce((acc, item) => acc + item.value, 0), [items])
 
   return (
     <HorizontalBarChartCard
@@ -37,5 +30,5 @@ export function PortfolioChart({
       items={items}
       emptyMessage='No projects yet.'
     />
-  );
+  )
 }

@@ -1,56 +1,54 @@
-"use client";
+'use client'
 
-import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
-import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useTable } from '@tanstack/react-table'
+import dynamic from 'next/dynamic'
+import { useState } from 'react'
 
-import BodyTable from "@/components/table/body-table";
-import HeaderTable from "@/components/table/header-table";
-import WrapperTable from "@/components/table/wrapper-table";
-import { Table } from "@/components/ui/table";
-import { useDownloadsStore } from "@/stores/use-downloads-store";
+import BodyTable from '@/components/table/body-table'
+import HeaderTable from '@/components/table/header-table'
+import { basicTableFeatures } from '@/components/table/table-features'
+import WrapperTable from '@/components/table/wrapper-table'
+import { Table } from '@/components/ui/table'
+import { useDownloadsStore } from '@/stores/use-downloads-store'
 
-import { downloadColumns } from "./download-columns";
+import { downloadColumns } from './download-columns'
 
-const DeleteModal = dynamic(
-  () => import("../../../../../components/admin/delete-modal"),
-  {
-    ssr: false,
-  }
-);
+const DeleteModal = dynamic(() => import('../../../../../components/admin/delete-modal'), {
+  ssr: false,
+})
 
 const initialModalState = {
   isOpen: false,
-  downloadId: "",
-};
+  downloadId: '',
+}
 
 function DownloadsTable() {
-  const [deleteModal, setDeleteModal] = useState(initialModalState);
+  const [deleteModal, setDeleteModal] = useState(initialModalState)
 
-  const { downloads, handleDeleteFile } = useDownloadsStore();
+  const { downloads, handleDeleteFile } = useDownloadsStore()
 
   const handleCloseDeleteModal = () => {
-    setDeleteModal(initialModalState);
-  };
+    setDeleteModal(initialModalState)
+  }
 
   const handleOpenDeleteModal = (downloadId: string) => {
     setDeleteModal({
       isOpen: true,
       downloadId,
-    });
-  };
+    })
+  }
 
   const handleDeleteDownload = async () => {
-    await handleDeleteFile(deleteModal.downloadId);
-  };
+    await handleDeleteFile(deleteModal.downloadId)
+  }
 
-  const columns = downloadColumns(handleOpenDeleteModal);
+  const columns = downloadColumns(handleOpenDeleteModal)
 
-  const table = useReactTable({
+  const table = useTable({
+    features: basicTableFeatures,
     data: downloads,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
+  })
 
   return (
     <>
@@ -63,12 +61,12 @@ function DownloadsTable() {
       <DeleteModal
         close={handleCloseDeleteModal}
         isOpen={deleteModal.isOpen}
-        title="Are you sure you want to delete this file?"
-        subtitle="This action cannot be undone."
+        title='Are you sure you want to delete this file?'
+        subtitle='This action cannot be undone.'
         deleteFile={handleDeleteDownload}
       />
     </>
-  );
+  )
 }
 
-export default DownloadsTable;
+export default DownloadsTable

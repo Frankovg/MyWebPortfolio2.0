@@ -1,61 +1,55 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react'
 
-import { mockNextLink } from '@/__mocks__/test-utils';
+import { mockNextLink } from '@/__mocks__/test-utils'
 
-import { CustomGlobalError } from '../custom-global-error';
+import { CustomGlobalError } from '../custom-global-error'
 
-jest.mock('next/link', () => mockNextLink);
+jest.mock('next/link', () => mockNextLink)
 
 describe('CustomGlobalError', () => {
   const defaultProps = {
     description: 'Something went wrong',
     href: '/dashboard',
     label: 'Go to Dashboard',
-  };
+  }
 
   it('should render description', () => {
-    render(<CustomGlobalError {...defaultProps} />);
+    render(<CustomGlobalError {...defaultProps} />)
 
-    expect(screen.getByText('Something went wrong')).toBeInTheDocument();
-  });
+    expect(screen.getByText('Something went wrong')).toBeInTheDocument()
+  })
 
   it('should render link with correct href', () => {
-    render(<CustomGlobalError {...defaultProps} />);
+    render(<CustomGlobalError {...defaultProps} />)
 
-    const link = screen.getByRole('link', { name: 'Go to Dashboard' });
-    expect(link).toHaveAttribute('href', '/dashboard');
-  });
+    const link = screen.getByRole('link', { name: 'Go to Dashboard' })
+    expect(link).toHaveAttribute('href', '/dashboard')
+  })
 
   it('should render custom label on link', () => {
-    render(<CustomGlobalError {...defaultProps} label="Return Home" />);
+    render(<CustomGlobalError {...defaultProps} label='Return Home' />)
 
-    expect(screen.getByRole('link', { name: 'Return Home' })).toBeInTheDocument();
-  });
+    expect(screen.getByRole('link', { name: 'Return Home' })).toBeInTheDocument()
+  })
 
   it('should render explanation text', () => {
-    render(<CustomGlobalError {...defaultProps} />);
+    render(<CustomGlobalError {...defaultProps} />)
 
-    expect(screen.getByText('The link might be corrupted.')).toBeInTheDocument();
-    expect(screen.getByText('or the page may have been removed')).toBeInTheDocument();
-  });
+    expect(screen.getByText('The link might be corrupted.')).toBeInTheDocument()
+    expect(screen.getByText('or the page may have been removed')).toBeInTheDocument()
+  })
 
   it('should render warning icon', () => {
-    render(<CustomGlobalError {...defaultProps} />);
+    render(<CustomGlobalError {...defaultProps} />)
 
-    const container = screen.getByText('Something went wrong').parentElement;
-    expect(container?.querySelector('svg')).toBeInTheDocument();
-  });
+    const container = screen.getByText('Something went wrong').parentElement
+    expect(container?.querySelector('svg')).toBeInTheDocument()
+  })
 
   it('should render with different props', () => {
-    render(
-      <CustomGlobalError
-        description="Page not available"
-        href="/login"
-        label="Sign In"
-      />
-    );
+    render(<CustomGlobalError description='Page not available' href='/login' label='Sign In' />)
 
-    expect(screen.getByText('Page not available')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Sign In' })).toHaveAttribute('href', '/login');
-  });
-});
+    expect(screen.getByText('Page not available')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Sign In' })).toHaveAttribute('href', '/login')
+  })
+})

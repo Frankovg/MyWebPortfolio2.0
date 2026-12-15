@@ -1,28 +1,35 @@
-import { createElement, forwardRef, type SVGProps, type ForwardRefExoticComponent, type RefAttributes } from "react";
+import {
+  createElement,
+  forwardRef,
+  type SVGProps,
+  type ForwardRefExoticComponent,
+  type RefAttributes,
+} from 'react'
 
-export type LucideIconNode = ReadonlyArray<readonly [tag: string, attrs: Record<string, string | number>]>;
+export type LucideIconNode = ReadonlyArray<
+  readonly [tag: string, attrs: Record<string, string | number>]
+>
 
-export interface LucideProps extends Omit<SVGProps<SVGSVGElement>, "ref"> {
-  size?: string | number;
-  absoluteStrokeWidth?: boolean;
+export interface LucideProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
+  size?: string | number
+  absoluteStrokeWidth?: boolean
 }
 
-export type LucideIcon = ForwardRefExoticComponent<LucideProps & RefAttributes<SVGSVGElement>>;
+export type LucideIcon = ForwardRefExoticComponent<LucideProps & RefAttributes<SVGSVGElement>>
 
 const defaultAttributes = {
-  xmlns: "http://www.w3.org/2000/svg",
+  xmlns: 'http://www.w3.org/2000/svg',
   width: 24,
   height: 24,
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
   strokeWidth: 2,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-} as const;
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+} as const
 
-const mergeClasses = (...classes: Array<string | undefined>) =>
-  classes.filter(Boolean).join(" ");
+const mergeClasses = (...classes: Array<string | undefined>) => classes.filter(Boolean).join(' ')
 
 /**
  * Local replacement for lucide-react's icon factory. Replicates lucide's render
@@ -33,7 +40,7 @@ export function createLucideIcon(name: string, iconNode: LucideIconNode): Lucide
   const Icon = forwardRef<SVGSVGElement, LucideProps>(
     (
       {
-        color = "currentColor",
+        color = 'currentColor',
         size = 24,
         strokeWidth = 2,
         absoluteStrokeWidth,
@@ -44,7 +51,7 @@ export function createLucideIcon(name: string, iconNode: LucideIconNode): Lucide
       ref,
     ) =>
       createElement(
-        "svg",
+        'svg',
         {
           ref,
           ...defaultAttributes,
@@ -54,7 +61,7 @@ export function createLucideIcon(name: string, iconNode: LucideIconNode): Lucide
           strokeWidth: absoluteStrokeWidth
             ? (Number(strokeWidth) * 24) / Number(size)
             : strokeWidth,
-          className: mergeClasses("lucide", `lucide-${name}`, className),
+          className: mergeClasses('lucide', `lucide-${name}`, className),
           ...rest,
         },
         [
@@ -62,8 +69,8 @@ export function createLucideIcon(name: string, iconNode: LucideIconNode): Lucide
           ...(Array.isArray(children) ? children : [children]),
         ],
       ),
-  );
+  )
 
-  Icon.displayName = name;
-  return Icon;
+  Icon.displayName = name
+  return Icon
 }

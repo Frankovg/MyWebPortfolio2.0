@@ -1,18 +1,18 @@
-import { Checkbox } from "../ui/checkbox";
+import { Checkbox } from '../ui/checkbox'
 
-import { Spinner } from "./spinner";
+import { Spinner } from './spinner'
 
 type CheckboxCellProps = {
-  loading: boolean;
-  disabled: boolean;
-  checked: boolean;
-  id: string;
-  handleCheckboxChange: (id: string, value: boolean) => Promise<void>;
-};
+  loading: boolean
+  disabled: boolean
+  checked: boolean
+  id: string
+  handleCheckboxChange: (id: string, value: boolean) => Promise<void>
+}
 
 const CheckboxContainer = ({ children }: { children: React.ReactNode }) => {
-  return <div className="flex justify-center items-center">{children}</div>;
-};
+  return <div className='flex justify-center items-center'>{children}</div>
+}
 
 const CheckboxCell = ({
   loading,
@@ -24,9 +24,9 @@ const CheckboxCell = ({
   if (loading) {
     return (
       <CheckboxContainer>
-        <Spinner size="sm" className="text-white" />
+        <Spinner size='sm' className='text-white' />
       </CheckboxContainer>
-    );
+    )
   }
 
   return (
@@ -37,7 +37,7 @@ const CheckboxCell = ({
         onCheckedChange={(value) => handleCheckboxChange(id, !!value)}
       />
     </CheckboxContainer>
-  );
-};
+  )
+}
 
-export default CheckboxCell;
+export default CheckboxCell

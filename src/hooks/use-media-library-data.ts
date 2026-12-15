@@ -1,30 +1,30 @@
-import { useCallback, useState, useTransition } from "react";
+import { useCallback, useState, useTransition } from 'react'
 
-import { getMediaLibraryData } from "@/actions/media-library-actions";
+import { getMediaLibraryData } from '@/actions/media-library-actions'
 
-import type { MediaLibraryData } from "@/app/(admin)/admin/media-library/types/types";
+import type { MediaLibraryData } from '@/app/(admin)/admin/media-library/types/types'
 
 type UseMediaLibraryDataOptions = {
-  onError?: (result: { message: string }) => void;
-};
+  onError?: (result: { message: string }) => void
+}
 
 export function useMediaLibraryData({ onError }: UseMediaLibraryDataOptions = {}) {
-  const [data, setData] = useState<MediaLibraryData | null>(null);
-  const [isLoading, startTransition] = useTransition();
+  const [data, setData] = useState<MediaLibraryData | null>(null)
+  const [isLoading, startTransition] = useTransition()
 
   const fetchData = useCallback(
     (folder: string) => {
       startTransition(async () => {
-        const result = await getMediaLibraryData(folder);
-        if ("message" in result) {
-          onError?.(result);
-          return;
+        const result = await getMediaLibraryData(folder)
+        if ('message' in result) {
+          onError?.(result)
+          return
         }
-        setData(result);
-      });
+        setData(result)
+      })
     },
-    [onError]
-  );
+    [onError],
+  )
 
-  return { data, setData, isLoading, fetchData };
+  return { data, setData, isLoading, fetchData }
 }

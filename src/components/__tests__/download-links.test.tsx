@@ -1,11 +1,11 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react'
 
-import { mockNextImage, mockNextLink } from '@/__mocks__/test-utils';
+import { mockNextImage, mockNextLink } from '@/__mocks__/test-utils'
 
-import DownloadLinks from '../download-links';
+import DownloadLinks from '../download-links'
 
-jest.mock('next/image', () => mockNextImage);
-jest.mock('next/link', () => mockNextLink);
+jest.mock('next/image', () => mockNextImage)
+jest.mock('next/link', () => mockNextLink)
 
 const mockDownloads = [
   {
@@ -52,7 +52,7 @@ const mockDownloads = [
     createdAt: new Date(),
     updatedAt: new Date(),
   },
-];
+]
 
 jest.mock('@/stores/use-downloads-store', () => ({
   useDownloadsStore: (selector?: (state: unknown) => unknown) => {
@@ -62,60 +62,60 @@ jest.mock('@/stores/use-downloads-store', () => ({
       addNewFile: jest.fn(),
       handleDeleteFile: jest.fn(),
       handleEditFile: jest.fn(),
-    };
-    return selector ? selector(state) : state;
+    }
+    return selector ? selector(state) : state
   },
-}));
+}))
 
 describe('DownloadLinks', () => {
   it('should render active English downloads', () => {
-    render(<DownloadLinks />);
+    render(<DownloadLinks />)
 
-    expect(screen.getByText('Resume')).toBeInTheDocument();
-    expect(screen.getByText('Portfolio')).toBeInTheDocument();
-  });
+    expect(screen.getByText('Resume')).toBeInTheDocument()
+    expect(screen.getByText('Portfolio')).toBeInTheDocument()
+  })
 
   it('should not render inactive downloads', () => {
-    render(<DownloadLinks />);
+    render(<DownloadLinks />)
 
-    expect(screen.queryByText('Inactive File')).not.toBeInTheDocument();
-  });
+    expect(screen.queryByText('Inactive File')).not.toBeInTheDocument()
+  })
 
   it('should not render non-English downloads', () => {
-    render(<DownloadLinks />);
+    render(<DownloadLinks />)
 
-    expect(screen.queryByText('Spanish Resume')).not.toBeInTheDocument();
-  });
+    expect(screen.queryByText('Spanish Resume')).not.toBeInTheDocument()
+  })
 
   it('should render download descriptions', () => {
-    render(<DownloadLinks />);
+    render(<DownloadLinks />)
 
-    expect(screen.getByText('My professional resume')).toBeInTheDocument();
-    expect(screen.getByText('Design portfolio')).toBeInTheDocument();
-  });
+    expect(screen.getByText('My professional resume')).toBeInTheDocument()
+    expect(screen.getByText('Design portfolio')).toBeInTheDocument()
+  })
 
   it('should render links with correct href', () => {
-    render(<DownloadLinks />);
+    render(<DownloadLinks />)
 
     // Component reverses the downloads, so Portfolio comes first
-    const links = screen.getAllByRole('link');
-    expect(links[0]).toHaveAttribute('href', 'https://example.com/portfolio.pdf');
-    expect(links[1]).toHaveAttribute('href', 'https://example.com/resume.pdf');
-  });
+    const links = screen.getAllByRole('link')
+    expect(links[0]).toHaveAttribute('href', 'https://example.com/portfolio.pdf')
+    expect(links[1]).toHaveAttribute('href', 'https://example.com/resume.pdf')
+  })
 
   it('should open links in new tab', () => {
-    render(<DownloadLinks />);
+    render(<DownloadLinks />)
 
-    const links = screen.getAllByRole('link');
+    const links = screen.getAllByRole('link')
     links.forEach((link) => {
-      expect(link).toHaveAttribute('target', '_blank');
-    });
-  });
+      expect(link).toHaveAttribute('target', '_blank')
+    })
+  })
 
   it('should render images with alt text', () => {
-    render(<DownloadLinks />);
+    render(<DownloadLinks />)
 
-    expect(screen.getByAltText('Resume')).toBeInTheDocument();
-    expect(screen.getByAltText('Portfolio')).toBeInTheDocument();
-  });
-});
+    expect(screen.getByAltText('Resume')).toBeInTheDocument()
+    expect(screen.getByAltText('Portfolio')).toBeInTheDocument()
+  })
+})

@@ -1,8 +1,8 @@
 'use client'
 
-import clsx from "clsx"
-import Image, { ImageProps } from "next/image"
-import { useRef, useState } from "react"
+import clsx from 'clsx'
+import Image, { ImageProps } from 'next/image'
+import { useRef, useState } from 'react'
 
 interface ImageWithFallbackProps extends Omit<ImageProps, 'onLoad'> {
   fallbackSrc: string
@@ -33,15 +33,16 @@ const ImageWithFallback = (props: ImageWithFallbackProps) => {
       {...rest}
       alt={alt}
       src={imgSrc}
-      className={clsx("transition-all duration-300",
-        isLoading && "bg-softGrey animate-pulse",
-        imgSrc === fallbackSrc && "object-cover!",
+      className={clsx(
+        'transition-all duration-300',
+        isLoading && 'bg-softGrey animate-pulse',
+        imgSrc === fallbackSrc && 'object-cover!',
         className,
       )}
       onLoad={handleLoad}
       onError={() => {
-        setImgSrc(fallbackSrc);
-        setIsLoading(false);
+        setImgSrc(fallbackSrc)
+        setIsLoading(false)
       }}
     />
   )

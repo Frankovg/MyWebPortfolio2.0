@@ -1,4 +1,4 @@
-import { ICategoryWithProjects, IProjectWithTechStack } from "@/lib/types"
+import { ICategoryWithProjects, IProjectWithTechStack } from '@/lib/types'
 
 export type CategoriesProps = {
   categories: ICategoryWithProjects[]

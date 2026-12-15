@@ -1,31 +1,26 @@
 'use client'
 
-import Image from 'next/image';
-import { useState } from 'react';
+import Image from 'next/image'
+import { useState } from 'react'
 
-import BannerContainer from '@/components/banner-container';
-import { Skeleton } from '@/components/ui/skeleton';
+import BannerContainer from '@/components/banner-container'
+import { Skeleton } from '@/components/ui/skeleton'
 
 import {
   ABOUT_ME,
   ABOUT_ME_BANNER,
   ABOUT_ME_BANNER_HEIGHT,
   ABOUT_ME_BANNER_WIDTH,
-} from '../constants/constants';
+} from '../constants/constants'
 
 function AboutMeBanner() {
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false)
 
   return (
     <BannerContainer>
       <div className='relative w-full h-full md:h-auto'>
         {/* Sits behind the image while it downloads; removed once it has loaded */}
-        {!isLoaded && (
-          <Skeleton
-            aria-hidden
-            className='absolute inset-0 rounded-sm bg-softGrey'
-          />
-        )}
+        {!isLoaded && <Skeleton aria-hidden className='absolute inset-0 rounded-sm bg-softGrey' />}
         <Image
           src={ABOUT_ME_BANNER}
           alt={ABOUT_ME['alt']}
@@ -41,7 +36,7 @@ function AboutMeBanner() {
         />
       </div>
     </BannerContainer>
-  );
+  )
 }
 
-export default AboutMeBanner;
+export default AboutMeBanner

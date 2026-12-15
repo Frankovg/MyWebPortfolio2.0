@@ -1,50 +1,49 @@
-import "server-only";
+import 'server-only'
+import { unstable_cache } from 'next/cache'
+import { headers } from 'next/headers'
+import { redirect } from 'next/navigation'
 
-import { unstable_cache } from "next/cache";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-
-import { auth } from "./auth";
-import prisma from "./db";
-import { CACHE_TAGS } from "./server-utils-public";
+import { auth } from './auth'
+import prisma from './db'
+import { CACHE_TAGS } from './server-utils-public'
 
 export async function checkAuth() {
   const session = await auth.api.getSession({
     headers: await headers(),
-  });
+  })
   if (!session?.user) {
-    redirect("/login");
+    redirect('/login')
   }
-  return session;
+  return session
 }
 
 export const getCategoriesAdmin = unstable_cache(
   async () => {
     const categories = await prisma.category.findMany({
       orderBy: {
-        name: "desc",
+        name: 'desc',
       },
       include: {
         projects: {
           orderBy: {
-            createdAt: "desc",
+            createdAt: 'desc',
           },
         },
       },
-    });
-    return categories;
+    })
+    return categories
   },
-  ["categories-admin"],
-  { revalidate: 604800, tags: [CACHE_TAGS.categories] }
-);
+  ['categories-admin'],
+  { revalidate: 604800, tags: [CACHE_TAGS.categories] },
+)
 
 export async function getCategoryById(id: string) {
   const category = await prisma.category.findUnique({
     where: {
       id,
     },
-  });
-  return category;
+  })
+  return category
 }
 
 export async function getCategoryBySlug(slug: string) {
@@ -52,28 +51,28 @@ export async function getCategoryBySlug(slug: string) {
     where: {
       value: slug,
     },
-  });
-  return category;
+  })
+  return category
 }
 
 export const getDownloadsContent = unstable_cache(
   async () => {
     const downloads = await prisma.download.findMany({
-      orderBy: { createdAt: "desc" },
-    });
-    return downloads;
+      orderBy: { createdAt: 'desc' },
+    })
+    return downloads
   },
-  ["downloads"],
-  { revalidate: 604800, tags: [CACHE_TAGS.downloads] }
-);
+  ['downloads'],
+  { revalidate: 604800, tags: [CACHE_TAGS.downloads] },
+)
 
 export async function getDownloadFileById(id: string) {
   const download = await prisma.download.findUnique({
     where: {
       id,
     },
-  });
-  return download;
+  })
+  return download
 }
 
 export async function getProjectById(id: string) {
@@ -86,11 +85,11 @@ export async function getProjectById(id: string) {
       roles: true,
       techStack: true,
     },
-  });
-  return project;
+  })
+  return project
 }
 
 export async function getUsersAdmin() {
-  const users = await prisma.user.findMany();
-  return users;
+  const users = await prisma.user.findMany()
+  return users
 }

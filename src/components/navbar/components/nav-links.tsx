@@ -1,8 +1,8 @@
 'use client'
 
-import { ROUTES } from "@/lib/client-constants";
+import { ROUTES } from '@/lib/client-constants'
 
-import { NavLink } from "./nav-link";
+import { NavLink } from './nav-link'
 
 export function NavLinks() {
   return ROUTES.map((route, index) =>
@@ -10,6 +10,6 @@ export function NavLinks() {
       <NavLink href={route.path} key={route.path}>
         {route.label}
       </NavLink>
-    ) : null
-  );
+    ) : null,
+  )
 }

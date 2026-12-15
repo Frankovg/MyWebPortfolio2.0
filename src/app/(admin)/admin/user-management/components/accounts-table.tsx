@@ -1,48 +1,42 @@
-"use client";
+'use client'
 
-import { getCoreRowModel, useReactTable } from "@tanstack/react-table";
-import { useState, useTransition } from "react";
+import { useTable } from '@tanstack/react-table'
+import { useState, useTransition } from 'react'
 
-import BodyTable from "@/components/table/body-table";
-import HeaderTable from "@/components/table/header-table";
-import WrapperTable from "@/components/table/wrapper-table";
-import { Table } from "@/components/ui/table";
-import { useUserManagementStore } from "@/stores/use-user-management-store";
+import BodyTable from '@/components/table/body-table'
+import HeaderTable from '@/components/table/header-table'
+import { basicTableFeatures } from '@/components/table/table-features'
+import WrapperTable from '@/components/table/wrapper-table'
+import { Table } from '@/components/ui/table'
+import { useUserManagementStore } from '@/stores/use-user-management-store'
 
-import { accountsColumns } from "./accounts-columns";
+import { accountsColumns } from './accounts-columns'
 
 type AccountsTableProps = {
-  isAdmin?: boolean;
-};
+  isAdmin?: boolean
+}
 
 function AccountsTable({ isAdmin = false }: AccountsTableProps) {
-  const [isPending, startTransition] = useTransition();
-  const [pendingRowId, setPendingRowId] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition()
+  const [pendingRowId, setPendingRowId] = useState<string | null>(null)
 
-  const users = useUserManagementStore((state) => state.users);
-  const handleActiveAccount = useUserManagementStore(
-    (state) => state.handleActiveAccount
-  );
+  const users = useUserManagementStore((state) => state.users)
+  const handleActiveAccount = useUserManagementStore((state) => state.handleActiveAccount)
 
   const handleCheckboxChange = async (id: string, value: boolean) => {
-    setPendingRowId(id);
+    setPendingRowId(id)
     startTransition(async () => {
-      await handleActiveAccount(id, value);
-      setPendingRowId(null);
-    });
-  };
+      await handleActiveAccount(id, value)
+      setPendingRowId(null)
+    })
+  }
 
-  const columns = accountsColumns(
-    isAdmin,
-    isPending,
-    pendingRowId,
-    handleCheckboxChange
-  );
-  const table = useReactTable({
+  const columns = accountsColumns(isAdmin, isPending, pendingRowId, handleCheckboxChange)
+  const table = useTable({
+    features: basicTableFeatures,
     data: users,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
+  })
 
   return (
     <WrapperTable>
@@ -51,7 +45,7 @@ function AccountsTable({ isAdmin = false }: AccountsTableProps) {
         <BodyTable table={table} />
       </Table>
     </WrapperTable>
-  );
+  )
 }
 
-export default AccountsTable;
+export default AccountsTable

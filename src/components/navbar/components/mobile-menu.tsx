@@ -1,31 +1,31 @@
-'use client';
+'use client'
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
-import { X } from '@/icons/lucide';
-import { SOCIAL_ICONS } from '@/lib/client-constants';
-import { ROUTES } from '@/lib/constants';
-import { cn } from '@/lib/utils';
+import { X } from '@/icons/lucide'
+import { SOCIAL_ICONS } from '@/lib/client-constants'
+import { ROUTES } from '@/lib/constants'
+import { cn } from '@/lib/utils'
 
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from '../../ui/sheet';
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from '../../ui/sheet'
 
-import { MobileMenuDownloads } from './mobile-menu-downloads';
+import { MobileMenuDownloads } from './mobile-menu-downloads'
 
 type MobileMenuProps = {
-  open: boolean;
-  close: VoidFunction;
-};
+  open: boolean
+  close: VoidFunction
+}
 
 // Sections that live on the home page and are reached by anchor
-const HOME_SECTIONS = new Set(['projects', 'tech-stack']);
+const HOME_SECTIONS = new Set(['projects', 'tech-stack'])
 
 function MobileMenu({ open, close }: MobileMenuProps) {
-  const pathname = usePathname();
+  const pathname = usePathname()
 
   const handleOpenChange = (isOpen: boolean) => {
-    if (!isOpen) close();
-  };
+    if (!isOpen) close()
+  }
 
   return (
     <Sheet open={open} onOpenChange={handleOpenChange}>
@@ -52,8 +52,10 @@ function MobileMenu({ open, close }: MobileMenuProps) {
           <nav aria-label='Main'>
             <ul className='flex flex-col items-end space-y-1 text-right'>
               {ROUTES.map((route, index) => {
-                const href = HOME_SECTIONS.has(route.path) ? `/home#${route.path}` : `/${route.path}`;
-                const isCurrent = !HOME_SECTIONS.has(route.path) && pathname === `/${route.path}`;
+                const href = HOME_SECTIONS.has(route.path)
+                  ? `/home#${route.path}`
+                  : `/${route.path}`
+                const isCurrent = !HOME_SECTIONS.has(route.path) && pathname === `/${route.path}`
 
                 return (
                   <li
@@ -67,7 +69,7 @@ function MobileMenu({ open, close }: MobileMenuProps) {
                       aria-current={isCurrent ? 'page' : undefined}
                       className={cn(
                         'group flex items-center rounded-md py-2 text-3xl font-semibold tracking-tight transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
-                        isCurrent ? 'text-primary' : 'text-whiteText hover:text-white'
+                        isCurrent ? 'text-primary' : 'text-whiteText hover:text-white',
                       )}
                     >
                       {route.label}
@@ -75,12 +77,12 @@ function MobileMenu({ open, close }: MobileMenuProps) {
                         aria-hidden='true'
                         className={cn(
                           'h-0.5 bg-primary transition-all duration-200',
-                          isCurrent ? 'ml-3 w-5' : 'ml-0 w-0 group-hover:ml-3 group-hover:w-3'
+                          isCurrent ? 'ml-3 w-5' : 'ml-0 w-0 group-hover:ml-3 group-hover:w-3',
                         )}
                       />
                     </Link>
                   </li>
-                );
+                )
               })}
             </ul>
           </nav>
@@ -116,7 +118,7 @@ function MobileMenu({ open, close }: MobileMenuProps) {
         </footer>
       </SheetContent>
     </Sheet>
-  );
+  )
 }
 
-export default MobileMenu;
+export default MobileMenu

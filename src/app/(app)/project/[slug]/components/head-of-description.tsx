@@ -8,18 +8,14 @@ type HeadOfDescriptionProps = {
 
 function HeadOfDescription({ data }: HeadOfDescriptionProps) {
   return (
-    <div className="w-fit">
+    <div className='w-fit'>
       {data.map((item, index) => {
         if (item.url) {
           return (
-            <a
-              key={item.url}
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a key={item.url} href={item.url} target='_blank' rel='noopener noreferrer'>
               <p>
-                {item.type} <span className="font-bold hover:underline text-white">{item.name}</span>
+                {item.type}{' '}
+                <span className='font-bold hover:underline text-white'>{item.name}</span>
               </p>
             </a>
           )
@@ -27,7 +23,7 @@ function HeadOfDescription({ data }: HeadOfDescriptionProps) {
 
         return (
           <p key={`${item.name}-${index}`}>
-            {item.type} <span className="font-bold">{item.name}</span>
+            {item.type} <span className='font-bold'>{item.name}</span>
           </p>
         )
       })}

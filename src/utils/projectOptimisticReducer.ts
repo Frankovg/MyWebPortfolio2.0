@@ -1,19 +1,16 @@
-import type { Action, ICategoryWithProjectsAdmin, Payload } from "@/lib/types";
+import type { Action, ICategoryWithProjectsAdmin, Payload } from '@/lib/types'
 
 export const optimisticReducer = (
   prev: ICategoryWithProjectsAdmin[],
   action: Action,
-  payload: Payload
+  payload: Payload,
 ): ICategoryWithProjectsAdmin[] => {
-  const now = new Date();
+  const now = new Date()
 
   switch (action) {
-    case "add":
+    case 'add':
       return prev.map((category) => {
-        if (
-          !("projectId" in payload) &&
-          category.id === payload.categoryId
-        ) {
+        if (!('projectId' in payload) && category.id === payload.categoryId) {
           return {
             ...category,
             projects: [
@@ -26,17 +23,14 @@ export const optimisticReducer = (
                 updatedAt: now,
               },
             ],
-          };
+          }
         }
-        return category;
-      });
+        return category
+      })
 
-    case "edit":
+    case 'edit':
       return prev.map((category) => {
-        if (
-          "projectId" in payload &&
-          category.id === payload.categoryId
-        ) {
+        if ('projectId' in payload && category.id === payload.categoryId) {
           return {
             ...category,
             projects: category.projects.map((project) => {
@@ -45,29 +39,27 @@ export const optimisticReducer = (
                   ...project,
                   ...payload,
                   updatedAt: new Date(),
-                };
+                }
               }
-              return project;
+              return project
             }),
-          };
+          }
         }
-        return category;
-      });
+        return category
+      })
 
-    case "delete":
+    case 'delete':
       return prev.map((category) => {
-        if ("projectId" in payload && category.id === payload.categoryId) {
+        if ('projectId' in payload && category.id === payload.categoryId) {
           return {
             ...category,
-            projects: category.projects.filter(
-              (project) => project.id !== payload.projectId
-            ),
-          };
+            projects: category.projects.filter((project) => project.id !== payload.projectId),
+          }
         }
-        return category;
-      });
+        return category
+      })
 
     default:
-      return prev;
+      return prev
   }
-};
+}

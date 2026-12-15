@@ -1,11 +1,11 @@
-import Link from "next/link";
+import Link from 'next/link'
 
-import ButtonMinimal from "@/components/primitives/button-minimal";
+import ButtonMinimal from '@/components/primitives/button-minimal'
 
 export const AddFileButton = () => {
   return (
     <Link href={`/admin/downloads/add`}>
-      <ButtonMinimal title="+ Add new file" />
+      <ButtonMinimal title='+ Add new file' />
     </Link>
-  );
-};
+  )
+}

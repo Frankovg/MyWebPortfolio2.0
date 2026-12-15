@@ -1,36 +1,36 @@
-import { create } from "zustand";
+import { create } from 'zustand'
 
-import { addFile, deleteFile, editFile } from "@/actions/index";
-import { showErrorMessage } from "@/utils/showErrorMessage";
+import { addFile, deleteFile, editFile } from '@/actions/index'
+import { showErrorMessage } from '@/utils/showErrorMessage'
 
-import type { Download } from "@/generated/prisma/client";
-import type { DownloadEssentials } from "@/lib/types";
+import type { Download } from '@/generated/prisma/client'
+import type { DownloadEssentials } from '@/lib/types'
 
 type DownloadsState = {
-  downloads: Download[];
-  originalDownloads: Download[];
-  isHydrated: boolean;
-};
+  downloads: Download[]
+  originalDownloads: Download[]
+  isHydrated: boolean
+}
 
 type DownloadsActions = {
-  setDownloads: (downloads: Download[]) => void;
-  applyOptimisticAdd: (newFile: DownloadEssentials) => void;
-  applyOptimisticEdit: (downloadId: string, download: DownloadEssentials) => void;
-  applyOptimisticDelete: (downloadId: string) => void;
-  rollback: () => void;
-  addNewFile: (newFile: DownloadEssentials) => Promise<void>;
-  handleEditFile: (downloadId: string, download: DownloadEssentials) => Promise<void>;
-  handleDeleteFile: (downloadId: string) => Promise<void>;
-  reset: () => void;
-};
+  setDownloads: (downloads: Download[]) => void
+  applyOptimisticAdd: (newFile: DownloadEssentials) => void
+  applyOptimisticEdit: (downloadId: string, download: DownloadEssentials) => void
+  applyOptimisticDelete: (downloadId: string) => void
+  rollback: () => void
+  addNewFile: (newFile: DownloadEssentials) => Promise<void>
+  handleEditFile: (downloadId: string, download: DownloadEssentials) => Promise<void>
+  handleDeleteFile: (downloadId: string) => Promise<void>
+  reset: () => void
+}
 
-type DownloadsStore = DownloadsState & DownloadsActions;
+type DownloadsStore = DownloadsState & DownloadsActions
 
 const initialState: DownloadsState = {
   downloads: [],
   originalDownloads: [],
   isHydrated: false,
-};
+}
 
 export const useDownloadsStore = create<DownloadsStore>((set, get) => ({
   ...initialState,
@@ -44,7 +44,7 @@ export const useDownloadsStore = create<DownloadsStore>((set, get) => ({
 
   applyOptimisticAdd: (newFile) =>
     set((state) => {
-      const now = new Date();
+      const now = new Date()
       return {
         originalDownloads: state.downloads,
         downloads: [
@@ -56,16 +56,14 @@ export const useDownloadsStore = create<DownloadsStore>((set, get) => ({
             updatedAt: now,
           },
         ],
-      };
+      }
     }),
 
   applyOptimisticEdit: (downloadId, download) =>
     set((state) => ({
       originalDownloads: state.downloads,
       downloads: state.downloads.map((d) =>
-        d.id === downloadId
-          ? { ...d, ...download, updatedAt: new Date() }
-          : d
+        d.id === downloadId ? { ...d, ...download, updatedAt: new Date() } : d,
       ),
     })),
 
@@ -81,40 +79,40 @@ export const useDownloadsStore = create<DownloadsStore>((set, get) => ({
     })),
 
   addNewFile: async (newFile) => {
-    const { applyOptimisticAdd, rollback } = get();
+    const { applyOptimisticAdd, rollback } = get()
 
-    applyOptimisticAdd(newFile);
+    applyOptimisticAdd(newFile)
 
-    const error = await addFile(newFile);
+    const error = await addFile(newFile)
     if (error) {
-      rollback();
-      showErrorMessage(error);
+      rollback()
+      showErrorMessage(error)
     }
   },
 
   handleEditFile: async (downloadId, download) => {
-    const { applyOptimisticEdit, rollback } = get();
+    const { applyOptimisticEdit, rollback } = get()
 
-    applyOptimisticEdit(downloadId, download);
+    applyOptimisticEdit(downloadId, download)
 
-    const error = await editFile(downloadId, download);
+    const error = await editFile(downloadId, download)
     if (error) {
-      rollback();
-      showErrorMessage(error);
+      rollback()
+      showErrorMessage(error)
     }
   },
 
   handleDeleteFile: async (downloadId) => {
-    const { applyOptimisticDelete, rollback } = get();
+    const { applyOptimisticDelete, rollback } = get()
 
-    applyOptimisticDelete(downloadId);
+    applyOptimisticDelete(downloadId)
 
-    const error = await deleteFile(downloadId);
+    const error = await deleteFile(downloadId)
     if (error) {
-      rollback();
-      showErrorMessage(error);
+      rollback()
+      showErrorMessage(error)
     }
   },
 
   reset: () => set(initialState),
-}));
+}))

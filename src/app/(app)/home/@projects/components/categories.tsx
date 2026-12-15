@@ -1,44 +1,44 @@
-"use client";
+'use client'
 
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react'
 
-import { Tabs } from "@/components/ui/tabs";
+import { Tabs } from '@/components/ui/tabs'
 
-import { CategoriesProps } from "../types/types";
+import { CategoriesProps } from '../types/types'
 
-import ProjectContent from "./project-content";
-import ProjectTabsList from "./project-tabs-list";
+import ProjectContent from './project-content'
+import ProjectTabsList from './project-tabs-list'
 
 function Categories({ categories }: CategoriesProps) {
-  const [currentTab, setCurrentTab] = useState("web-development");
-  const [nextTab, setNextTab] = useState<string | null>(null);
+  const [currentTab, setCurrentTab] = useState('web-development')
+  const [nextTab, setNextTab] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!nextTab) return;
+    if (!nextTab) return
 
     const timer = setTimeout(() => {
-      setCurrentTab(nextTab);
-      setNextTab(null);
-    }, 400);
+      setCurrentTab(nextTab)
+      setNextTab(null)
+    }, 400)
 
-    return () => clearTimeout(timer);
-  }, [nextTab]);
+    return () => clearTimeout(timer)
+  }, [nextTab])
 
   const handleTabChange = (value: string) => {
-    setNextTab(value);
-  };
+    setNextTab(value)
+  }
 
   return (
     <Tabs
-      defaultValue="web-development"
-      className="flex flex-col w-full items-center space-y-8"
+      defaultValue='web-development'
+      className='flex flex-col w-full items-center space-y-8'
       onValueChange={handleTabChange}
     >
       <ProjectTabsList tabs={categories} />
 
       {categories.map((category) => {
-        const isCurrent = category.value === currentTab;
-        const isNext = category.value === nextTab;
+        const isCurrent = category.value === currentTab
+        const isNext = category.value === nextTab
         return (
           <ProjectContent
             key={category.id}
@@ -46,10 +46,10 @@ function Categories({ categories }: CategoriesProps) {
             isCurrentTab={isCurrent}
             isNextTab={isNext}
           />
-        );
+        )
       })}
     </Tabs>
-  );
+  )
 }
 
-export default Categories;
+export default Categories

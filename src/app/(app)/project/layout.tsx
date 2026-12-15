@@ -1,9 +1,9 @@
-import Main from "@/components/main"
+import Main from '@/components/main'
 
-import Contact from "../home/@contact/page"
+import Contact from '../home/@contact/page'
 
 type LayoutProps = {
-  children: React.ReactNode,
+  children: React.ReactNode
 }
 
 const Layout = ({ children }: LayoutProps) => {

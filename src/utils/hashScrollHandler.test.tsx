@@ -190,7 +190,7 @@ describe('HashScrollHandler', () => {
     render(<HashScrollHandler />)
 
     window.location.hash = '#contact'
-    hashChangeListeners.forEach(listener => listener(new Event('hashchange')))
+    hashChangeListeners.forEach((listener) => listener(new Event('hashchange')))
 
     expect(mockScrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth' })
 
@@ -237,7 +237,7 @@ describe('HashScrollHandler', () => {
     render(<HashScrollHandler />)
 
     window.location.hash = '#lazy-section'
-    hashChangeListeners.forEach(listener => listener(new Event('hashchange')))
+    hashChangeListeners.forEach((listener) => listener(new Event('hashchange')))
 
     expect(mockScrollIntoView).not.toHaveBeenCalled()
 

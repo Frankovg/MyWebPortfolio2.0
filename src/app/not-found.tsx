@@ -1,7 +1,7 @@
-import * as React from "react";
+import * as React from 'react'
 
-import { ErrorPage } from "@/components/404";
+import { ErrorPage } from '@/components/404'
 
 export default async function NotFoundProduct() {
-  return <ErrorPage />;
+  return <ErrorPage />
 }

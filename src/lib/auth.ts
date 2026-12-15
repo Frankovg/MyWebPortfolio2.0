@@ -1,25 +1,25 @@
-import { dash } from "@better-auth/infra";
-import bcrypt from "bcryptjs";
-import { betterAuth } from "better-auth";
-import { prismaAdapter } from "better-auth/adapters/prisma";
-import { nextCookies } from "better-auth/next-js";
+import { dash } from '@better-auth/infra'
+import bcrypt from 'bcryptjs'
+import { betterAuth } from 'better-auth'
+import { prismaAdapter } from 'better-auth/adapters/prisma'
+import { nextCookies } from 'better-auth/next-js'
 
-import prisma from "./db";
+import prisma from './db'
 
 export const auth = betterAuth({
-  appName: "Franco Amoroso Portfolio",
+  appName: 'Franco Amoroso Portfolio',
   database: prismaAdapter(prisma, {
-    provider: "postgresql",
+    provider: 'postgresql',
   }),
   emailAndPassword: {
     enabled: true,
     password: {
       // Use bcrypt for password hashing
       hash: async (password) => {
-        return await bcrypt.hash(password, 10);
+        return await bcrypt.hash(password, 10)
       },
       verify: async ({ hash, password }) => {
-        return await bcrypt.compare(password, hash);
+        return await bcrypt.compare(password, hash)
       },
     },
   },
@@ -28,29 +28,29 @@ export const auth = betterAuth({
     cookieCache: {
       enabled: true,
       maxAge: 60 * 5, // 5 minutes
-      strategy: "jwe",
+      strategy: 'jwe',
     },
   },
   user: {
     additionalFields: {
       isAdmin: {
-        type: "boolean",
+        type: 'boolean',
         required: false,
         defaultValue: false,
         input: false,
       },
       isActive: {
-        type: "boolean",
+        type: 'boolean',
         required: false,
         defaultValue: true,
         input: false,
       },
     },
   },
-  trustedOrigins: [process.env.BETTER_AUTH_URL || "http://localhost:3000"],
+  trustedOrigins: [process.env.BETTER_AUTH_URL || 'http://localhost:3000'],
   advanced: {
     ipAddress: {
-      ipAddressHeaders: ["x-forwarded-for"],
+      ipAddressHeaders: ['x-forwarded-for'],
     },
     database: {
       joins: true,
@@ -62,4 +62,4 @@ export const auth = betterAuth({
     }),
     nextCookies(), // Required for Server Actions to set cookies
   ],
-});
+})

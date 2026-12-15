@@ -1,7 +1,7 @@
-'use client';
+'use client'
 
-import { type ReactNode } from 'react';
-import { Bar, BarChart, LabelList, XAxis, YAxis } from 'recharts';
+import { type ReactNode } from 'react'
+import { Bar, BarChart, LabelList, XAxis, YAxis } from 'recharts'
 
 import {
   Card,
@@ -10,34 +10,34 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card';
-import { type ChartConfig, ChartContainer } from '@/components/ui/chart';
+} from '@/components/ui/card'
+import { type ChartConfig, ChartContainer } from '@/components/ui/chart'
 
-export const CHART_COLOR = '#5cedc1';
+export const CHART_COLOR = '#5cedc1'
 
-const ROW_HEIGHT = 44;
-const MAX_LABEL_LENGTH = 22;
+const ROW_HEIGHT = 44
+const MAX_LABEL_LENGTH = 22
 
 const chartConfig: ChartConfig = {
   value: { label: 'Value' },
-};
+}
 
 export type HorizontalBarItem = {
-  label: string;
-  value: number;
-};
+  label: string
+  value: number
+}
 
 type HorizontalBarChartCardProps = {
-  title: string;
-  description?: ReactNode;
-  footer?: ReactNode;
-  items: HorizontalBarItem[];
-  emptyMessage?: string;
-  labelWidth?: number;
-};
+  title: string
+  description?: ReactNode
+  footer?: ReactNode
+  items: HorizontalBarItem[]
+  emptyMessage?: string
+  labelWidth?: number
+}
 
 function truncate(value: string) {
-  return value.length > MAX_LABEL_LENGTH ? `${value.slice(0, MAX_LABEL_LENGTH - 1)}…` : value;
+  return value.length > MAX_LABEL_LENGTH ? `${value.slice(0, MAX_LABEL_LENGTH - 1)}…` : value
 }
 
 export function HorizontalBarChartCard({
@@ -100,5 +100,5 @@ export function HorizontalBarChartCard({
         </CardFooter>
       )}
     </Card>
-  );
+  )
 }

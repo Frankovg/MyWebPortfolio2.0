@@ -1,20 +1,15 @@
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
-const numberFormatter = new Intl.NumberFormat('en');
+const numberFormatter = new Intl.NumberFormat('en')
 
 export function AnalyticsStatCard({
   title,
   value,
   description,
 }: {
-  title: string;
-  value: number;
-  description: string;
+  title: string
+  value: number
+  description: string
 }) {
   return (
     <Card className='border-darkPrimary border-2 rounded-md w-full h-full'>
@@ -24,7 +19,7 @@ export function AnalyticsStatCard({
         <CardDescription>{description}</CardDescription>
       </CardHeader>
     </Card>
-  );
+  )
 }
 
 export function AnalyticsUnavailableCard({ reason }: { reason: 'not-configured' | 'error' }) {
@@ -39,5 +34,5 @@ export function AnalyticsUnavailableCard({ reason }: { reason: 'not-configured' 
         </CardDescription>
       </CardHeader>
     </Card>
-  );
+  )
 }

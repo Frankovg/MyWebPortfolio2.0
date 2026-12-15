@@ -1,22 +1,22 @@
-import Link from "next/link";
-import { ReactNode } from "react";
+import Link from 'next/link'
+import { ReactNode } from 'react'
 
-import ScrollLink from "@/components/primitives/scroll-link";
-import { cn } from "@/lib/utils";
+import ScrollLink from '@/components/primitives/scroll-link'
+import { cn } from '@/lib/utils'
 
 type NavLinkProps = {
-  href: string;
-  children: ReactNode;
-  className?: string;
-};
+  href: string
+  children: ReactNode
+  className?: string
+}
 
 export function NavLink({ href, className, children }: NavLinkProps) {
   const linkClassName = cn(
-    "text-lg hover:text-white transition-colors duration-300 ease-in-out",
-    className
-  );
+    'text-lg hover:text-white transition-colors duration-300 ease-in-out',
+    className,
+  )
 
-  const isAboutMePage = href === "/about-me";
+  const isAboutMePage = href === '/about-me'
 
   return (
     <li>
@@ -30,5 +30,5 @@ export function NavLink({ href, className, children }: NavLinkProps) {
         </Link>
       )}
     </li>
-  );
+  )
 }

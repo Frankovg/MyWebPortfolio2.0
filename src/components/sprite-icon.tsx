@@ -1,11 +1,11 @@
-import { SVGProps } from "react";
+import { SVGProps } from 'react'
 
 type SpriteIconProps = SVGProps<SVGSVGElement> & {
   /** Sprite filename under /public, e.g. "techs-sprite.svg". */
-  sprite: string;
+  sprite: string
   /** Symbol id inside the sprite. */
-  name: string;
-};
+  name: string
+}
 
 // Renders an icon by referencing an external SVG sprite via <use>. Keeps the
 // heavy path data out of the server-rendered HTML: each sprite is fetched once
@@ -16,7 +16,7 @@ function SpriteIcon({ sprite, name, ...props }: SpriteIconProps) {
     <svg {...props}>
       <use href={`/${sprite}#${name}`} />
     </svg>
-  );
+  )
 }
 
-export default SpriteIcon;
+export default SpriteIcon

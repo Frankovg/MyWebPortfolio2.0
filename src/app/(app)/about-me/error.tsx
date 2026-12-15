@@ -1,12 +1,6 @@
 'use client'
 
-export default function Error({
-  reset,
-  error,
-}: {
-  reset: VoidFunction
-  error: Error
-}) {
+export default function Error({ reset, error }: { reset: VoidFunction; error: Error }) {
   return (
     <div>
       <h1>Something went wrong</h1>

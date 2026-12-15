@@ -1,54 +1,46 @@
-'use client';
+'use client'
 
-import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts'
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   type ChartConfig,
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-} from '@/components/ui/chart';
+} from '@/components/ui/chart'
 
-import { CHART_COLOR } from './horizontal-bar-chart-card';
+import { CHART_COLOR } from './horizontal-bar-chart-card'
 
-import type { AnalyticsDailyItem } from '@/lib/vercel-analytics';
+import type { AnalyticsDailyItem } from '@/lib/vercel-analytics'
 
 const chartConfig: ChartConfig = {
   pageviews: { label: 'Page views', color: CHART_COLOR },
   visitors: { label: 'Visitors', color: '#e453bc' },
-};
+}
 
 const dateFormatter = new Intl.DateTimeFormat('en', {
   month: 'short',
   day: 'numeric',
   timeZone: 'UTC',
-});
+})
 
 function formatDate(value: string) {
-  return dateFormatter.format(new Date(`${value}T00:00:00Z`));
+  return dateFormatter.format(new Date(`${value}T00:00:00Z`))
 }
 
 export function DailyVisitsChart({
   daily,
   rangeDays,
 }: {
-  daily: AnalyticsDailyItem[];
-  rangeDays: number;
+  daily: AnalyticsDailyItem[]
+  rangeDays: number
 }) {
   return (
     <Card className='border-darkPrimary border-2 rounded-md w-full h-full flex flex-col'>
       <CardHeader>
         <CardTitle className='text-xl'>Traffic per day</CardTitle>
-        <CardDescription>
-          Page views and visitors over the last {rangeDays} days
-        </CardDescription>
+        <CardDescription>Page views and visitors over the last {rangeDays} days</CardDescription>
       </CardHeader>
       <CardContent className='flex-1'>
         <ChartContainer config={chartConfig} className='aspect-auto h-64 w-full'>
@@ -78,5 +70,5 @@ export function DailyVisitsChart({
         </ChartContainer>
       </CardContent>
     </Card>
-  );
+  )
 }

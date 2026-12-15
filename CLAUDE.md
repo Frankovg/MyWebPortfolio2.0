@@ -10,8 +10,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # Development
 pnpm dev                 # Start Next.js dev server
 pnpm build               # Production build
-pnpm lint                # Run ESLint
-pnpm lint:fix            # Auto-fix ESLint issues
+pnpm lint                # Run Oxlint (config in .oxlintrc.json)
+pnpm lint:fix            # Auto-fix Oxlint issues
+pnpm format              # Format with oxfmt (also sorts imports; config in .oxfmtrc.json)
+pnpm format:check        # Check formatting (runs in CI)
 
 # Testing
 pnpm test                # Run all Jest tests
@@ -65,7 +67,7 @@ pnpm prisma studio       # Visual DB editor (port 5555)
 
 **Admin Layout**: Uses shadcn sidebar (`SidebarProvider` + `AppSidebar`) in `src/app/(admin)/admin/layout.tsx`.
 
-**ESLint Import Ordering**: Enforced order: builtin → external → internal → parent → sibling → index → type, with blank lines between groups and alphabetical sorting. `import/no-cycle` is enabled with `maxDepth: 10`.
+**Linting and formatting**: Oxlint (`.oxlintrc.json`) replaces ESLint; `import/no-cycle` (`maxDepth: 10`) and `import/no-duplicates` run natively. Import order is not a lint rule: oxfmt (`.oxfmtrc.json`) sorts imports as builtin → external → internal (`@/`) → parent → sibling → index → type, with blank lines between groups. oxfmt also enforces single quotes and no semicolons; run `pnpm format` after editing.
 
 ## Sentry (Error Monitoring & Tracing)
 

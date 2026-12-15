@@ -1,12 +1,12 @@
-import { getDownloadsContent, getUsersAdmin } from '@/lib/server-utils-admin';
-import { getCategoriesForChart } from '@/lib/server-utils-public';
-import { getVercelAnalytics } from '@/lib/vercel-analytics';
+import { getDownloadsContent, getUsersAdmin } from '@/lib/server-utils-admin'
+import { getCategoriesForChart } from '@/lib/server-utils-public'
+import { getVercelAnalytics } from '@/lib/vercel-analytics'
 
-import { DailyVisitsChart, HorizontalBarChartCard } from './analytics-charts-loader';
-import { AnalyticsStatCard, AnalyticsUnavailableCard } from './analytics-stat-card';
-import { DownloadFiles } from './download-files';
-import PortfolioChartLoader from './portfolio-chart-loader';
-import { SampleAccountStatus } from './sample-account-status';
+import { DailyVisitsChart, HorizontalBarChartCard } from './analytics-charts-loader'
+import { AnalyticsStatCard, AnalyticsUnavailableCard } from './analytics-stat-card'
+import { DownloadFiles } from './download-files'
+import PortfolioChartLoader from './portfolio-chart-loader'
+import { SampleAccountStatus } from './sample-account-status'
 
 export async function Dashboard() {
   const [categories, users, downloads, analytics] = await Promise.all([
@@ -14,15 +14,15 @@ export async function Dashboard() {
     getUsersAdmin(),
     getDownloadsContent(),
     getVercelAnalytics(),
-  ]);
+  ])
 
   if (!categories || !users || !downloads) {
-    throw new Error('Error fetching the dashboard.');
+    throw new Error('Error fetching the dashboard.')
   }
 
-  const sampleAccountInfo = users.find((user) => !user.isAdmin);
-  const data = analytics.status === 'ok' ? analytics.data : null;
-  const rangeLabel = data ? `Last ${data.rangeDays} days` : '';
+  const sampleAccountInfo = users.find((user) => !user.isAdmin)
+  const data = analytics.status === 'ok' ? analytics.data : null
+  const rangeLabel = data ? `Last ${data.rangeDays} days` : ''
 
   return (
     <div className='grid grid-cols-1 gap-4 1170:grid-cols-3'>
@@ -89,5 +89,5 @@ export async function Dashboard() {
         </div>
       )}
     </div>
-  );
+  )
 }

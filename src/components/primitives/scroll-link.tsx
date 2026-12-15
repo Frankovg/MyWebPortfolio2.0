@@ -3,10 +3,10 @@
 import { useRouter, usePathname } from 'next/navigation'
 
 type ScrollLinkProps = {
-  id: string,
-  children: React.ReactNode,
-  className?: string,
-  onClick?: VoidFunction,
+  id: string
+  children: React.ReactNode
+  className?: string
+  onClick?: VoidFunction
 }
 
 function ScrollLink({ id, children, className = '', onClick }: ScrollLinkProps) {
@@ -36,12 +36,7 @@ function ScrollLink({ id, children, className = '', onClick }: ScrollLinkProps) 
   }
 
   return (
-    <a
-      href={href}
-      className={className}
-      onClick={handleClick}
-      aria-label={`Scroll to ${id}`}
-    >
+    <a href={href} className={className} onClick={handleClick} aria-label={`Scroll to ${id}`}>
       {children}
     </a>
   )
