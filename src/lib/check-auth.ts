@@ -1,13 +1,19 @@
-import "server-only";
+import 'server-only'
+import { headers } from 'next/headers'
+import { cache } from 'react'
 
-import { headers } from "next/headers";
+import { auth } from './auth'
 
-import { auth } from "./auth";
-
-export async function checkAuth() {
+// Wrapped in React cache() so the layout, header and page share one database lookup per request
+export const checkAuth = cache(async () => {
+  // Bypass the cookie cache so revoked sessions and deactivated accounts take effect immediately
   const session = await auth.api.getSession({
+    query: { disableCookieCache: true },
     headers: await headers(),
-  });
+  })
 
-  return session;
-}
+  // A deactivated account is treated as logged out
+  if (!session?.user.isActive) return null
+
+  return session
+})

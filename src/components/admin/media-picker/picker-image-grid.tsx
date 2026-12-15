@@ -1,16 +1,15 @@
-"use client";
+'use client'
 
-import { NoImages } from "./no-images";
-import PickerImageCard from "./picker-image-card";
+import { NoImages } from './no-images'
+import PickerImageCard from './picker-image-card'
 
-import type { MediaResource } from "@/lib/types";
-
+import type { MediaResource } from '@/lib/types'
 
 type PickerImageGridProps = {
-  resources: MediaResource[];
-  selectedUrls: Set<string>;
-  onToggle: (resource: MediaResource) => void;
-};
+  resources: MediaResource[]
+  selectedUrls: Set<string>
+  onToggle: (resource: MediaResource) => void
+}
 
 export default function PickerImageGrid({
   resources,
@@ -18,13 +17,11 @@ export default function PickerImageGrid({
   onToggle,
 }: PickerImageGridProps) {
   if (resources.length === 0) {
-    return (
-      <NoImages />
-    );
+    return <NoImages />
   }
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+    <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4'>
       {resources.map((resource) => (
         <PickerImageCard
           key={resource.public_id}
@@ -34,5 +31,5 @@ export default function PickerImageGrid({
         />
       ))}
     </div>
-  );
+  )
 }

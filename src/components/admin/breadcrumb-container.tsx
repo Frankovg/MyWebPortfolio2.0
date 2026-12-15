@@ -1,6 +1,6 @@
-import { Fragment } from "react";
+import { Fragment } from 'react'
 
-import { BreadcrumbLinkObject } from "@/app/(admin)/admin/types/common";
+import { BreadcrumbLinkObject } from '@/app/(admin)/admin/types/common'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -8,19 +8,19 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+} from '@/components/ui/breadcrumb'
 
 function BreadcrumbContainer({ links }: { links?: BreadcrumbLinkObject[] }) {
   return (
     <Breadcrumb>
       <BreadcrumbList>
-        <BreadcrumbItem className="hidden md:block">
-          <BreadcrumbLink href="/">Home</BreadcrumbLink>
+        <BreadcrumbItem className='hidden md:block'>
+          <BreadcrumbLink href='/'>Home</BreadcrumbLink>
         </BreadcrumbItem>
 
         {links?.map((link) => (
           <Fragment key={link.name}>
-            <BreadcrumbSeparator className="hidden md:block" />
+            <BreadcrumbSeparator className='hidden md:block' />
             <BreadcrumbItem>
               {link.href ? (
                 <BreadcrumbLink href={link.href}>{link.name}</BreadcrumbLink>
@@ -32,7 +32,7 @@ function BreadcrumbContainer({ links }: { links?: BreadcrumbLinkObject[] }) {
         ))}
       </BreadcrumbList>
     </Breadcrumb>
-  );
+  )
 }
 
-export default BreadcrumbContainer;
+export default BreadcrumbContainer

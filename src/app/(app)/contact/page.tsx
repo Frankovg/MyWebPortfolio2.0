@@ -1,34 +1,35 @@
-import { Metadata } from "next";
+import { Metadata } from 'next'
 
-import H4 from "@/components/primitives/h4";
-import Section from "@/components/section";
+import H4 from '@/components/primitives/h4'
+import Section from '@/components/section'
 
-import ContactForm from "../home/@contact/components/contact-form";
+import ContactForm from '../home/@contact/components/contact-form'
 
-import { Connect } from "./components/connect";
+import { Connect } from './components/connect'
 
-export const dynamic = 'force-static';
-export const revalidate = 86400;
+export const dynamic = 'force-static'
+export const revalidate = 86400
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with Fran Amoroso. Whether you have a project in mind, want to collaborate, or just want to say hello, I'd love to hear from you.",
+  title: 'Contact',
+  description:
+    "Get in touch with Fran Amoroso. Whether you have a project in mind, want to collaborate, or just want to say hello, I'd love to hear from you.",
   alternates: {
-    canonical: "https://franamoroso.com/contact",
+    canonical: 'https://franamoroso.com/contact',
   },
 }
 
 export default function ContactPage() {
   return (
-    <div className="w-full flex flex-col-reverse md:flex-row">
-      <Section id="connect">
-        <H4 className="hidden md:block">Connect</H4>
+    <div className='w-full flex flex-col-reverse md:flex-row'>
+      <Section id='connect'>
+        <H4 className='hidden md:block'>Connect</H4>
         <Connect />
       </Section>
-      <Section id="contact" >
+      <Section id='contact'>
         <H4>Get in Touch</H4>
         <ContactForm />
       </Section>
     </div>
-  );
+  )
 }

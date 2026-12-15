@@ -1,7 +1,5 @@
-import { PortfolioFormSkeleton } from "@/components/skeletons/portfolio-form-skeleton";
+import { PortfolioFormSkeleton } from '@/components/skeletons/portfolio-form-skeleton'
 
 export default function Loading() {
-  return (
-    <PortfolioFormSkeleton />
-  );
+  return <PortfolioFormSkeleton />
 }

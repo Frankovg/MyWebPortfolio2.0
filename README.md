@@ -109,7 +109,7 @@ This is a comprehensive portfolio web application built with modern technologies
 
 - **Testing Framework**: [Jest](https://jestjs.io/)
 - **Testing Library**: [@testing-library/react](https://testing-library.com/react)
-- **Linting**: [ESLint](https://eslint.org/) with TypeScript support
+- **Linting**: [Oxlint](https://oxc.rs/docs/guide/usage/linter) with TypeScript, Next.js and import rules
 
 ### Deployment
 
@@ -531,7 +531,7 @@ Interested in exploring the admin panel and CMS features? I'd be happy to provid
 - Tailwind CSS 4.1.13 for styling
 - Prisma 6.16.2 ORM with PostgreSQL/SQLite
 - Jest testing framework with 80% coverage requirement
-- ESLint with TypeScript and import sorting
+- Oxlint with TypeScript, Next.js rules and import sorting
 - Server-only actions for security
 - Optimized images with Next.js Image component
 - Framer Motion animations

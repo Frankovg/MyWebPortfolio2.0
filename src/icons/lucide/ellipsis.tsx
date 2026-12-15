@@ -1,7 +1,11 @@
-import { createLucideIcon, type LucideIconNode } from "./create-lucide-icon";
+import { createLucideIcon, type LucideIconNode } from './create-lucide-icon'
 
-const __iconNode: LucideIconNode = [["circle",{"cx":"12","cy":"12","r":"1","key":"41hilf"}],["circle",{"cx":"19","cy":"12","r":"1","key":"1wjl8i"}],["circle",{"cx":"5","cy":"12","r":"1","key":"1pcz8c"}]];
+const __iconNode: LucideIconNode = [
+  ['circle', { cx: '12', cy: '12', r: '1', key: '41hilf' }],
+  ['circle', { cx: '19', cy: '12', r: '1', key: '1wjl8i' }],
+  ['circle', { cx: '5', cy: '12', r: '1', key: '1pcz8c' }],
+]
 
-const Ellipsis = createLucideIcon("ellipsis", __iconNode);
+const Ellipsis = createLucideIcon('ellipsis', __iconNode)
 
-export default Ellipsis;
+export default Ellipsis

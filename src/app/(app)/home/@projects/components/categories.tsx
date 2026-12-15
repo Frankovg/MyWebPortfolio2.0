@@ -1,55 +1,27 @@
-"use client";
+import { Tabs } from '@/components/ui/tabs'
 
-import { useEffect, useState } from "react";
+import { DEFAULT_PROJECT_TAB } from '../constants/constants'
+import { CategoriesProps } from '../types/types'
 
-import { Tabs } from "@/components/ui/tabs";
+import ProjectContent from './project-content'
+import ProjectTabsList from './project-tabs-list'
 
-import { CategoriesProps } from "../types/types";
-
-import ProjectContent from "./project-content";
-import ProjectTabsList from "./project-tabs-list";
-
-function Categories({ categories }: CategoriesProps) {
-  const [currentTab, setCurrentTab] = useState("web-development");
-  const [nextTab, setNextTab] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!nextTab) return;
-
-    const timer = setTimeout(() => {
-      setCurrentTab(nextTab);
-      setNextTab(null);
-    }, 400);
-
-    return () => clearTimeout(timer);
-  }, [nextTab]);
-
-  const handleTabChange = (value: string) => {
-    setNextTab(value);
-  };
+function Categories({ tabs }: CategoriesProps) {
+  // Fall back to the first tab with projects if the default one is empty.
+  const defaultTab =
+    tabs.find((tab) => tab.value === DEFAULT_PROJECT_TAB && tab.projects.length > 0)?.value ??
+    tabs.find((tab) => tab.projects.length > 0)?.value ??
+    DEFAULT_PROJECT_TAB
 
   return (
-    <Tabs
-      defaultValue="web-development"
-      className="flex flex-col w-full items-center space-y-8"
-      onValueChange={handleTabChange}
-    >
-      <ProjectTabsList tabs={categories} />
+    <Tabs defaultValue={defaultTab} className='flex flex-col w-full items-center gap-6'>
+      <ProjectTabsList tabs={tabs} />
 
-      {categories.map((category) => {
-        const isCurrent = category.value === currentTab;
-        const isNext = category.value === nextTab;
-        return (
-          <ProjectContent
-            key={category.id}
-            content={category}
-            isCurrentTab={isCurrent}
-            isNextTab={isNext}
-          />
-        );
-      })}
+      {tabs.map((tab) => (
+        <ProjectContent key={tab.value} tab={tab} />
+      ))}
     </Tabs>
-  );
+  )
 }
 
-export default Categories;
+export default Categories

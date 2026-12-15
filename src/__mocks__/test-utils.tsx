@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import React from 'react';
+import React from 'react'
 
 /**
  * Mock for next/link
@@ -8,14 +8,14 @@ import React from 'react';
 export const mockNextLink = {
   __esModule: true,
   default: function MockLink(props: Record<string, unknown>) {
-    const { children, href, passHref: _passHref, ...rest } = props;
+    const { children, href, passHref: _passHref, ...rest } = props
     return (
       <a href={href as string} {...rest}>
         {children as React.ReactNode}
       </a>
-    );
+    )
   },
-};
+}
 
 /**
  * Mock for next/image
@@ -24,14 +24,14 @@ export const mockNextLink = {
 export const mockNextImage = {
   __esModule: true,
   default: function MockImage(props: Record<string, unknown>) {
-    const { src, alt, priority: _priority, ...rest } = props;
+    const { src, alt, priority: _priority, ...rest } = props
     const imgSrc =
       typeof src === 'object' && src !== null && 'src' in src
         ? (src as { src: string }).src
-        : (src as string);
-    return <img src={imgSrc} alt={alt as string} {...rest} />;
+        : (src as string)
+    return <img src={imgSrc} alt={alt as string} {...rest} />
   },
-};
+}
 
 /**
  * Mock for next/navigation
@@ -47,13 +47,13 @@ export const mockRouter = {
   prefetch: jest.fn(),
   back: jest.fn(),
   pathname: '/',
-};
+}
 
 export const mockNextNavigation = {
   useRouter: () => mockRouter,
   usePathname: () => mockRouter.pathname,
   useSearchParams: () => new URLSearchParams(),
-};
+}
 
 /**
  * Mock for sonner toast
@@ -66,7 +66,7 @@ export const mockSonner = {
     info: jest.fn(),
     warning: jest.fn(),
   },
-};
+}
 
 /**
  * Setup ResizeObserver mock
@@ -78,7 +78,7 @@ export function setupResizeObserverMock() {
     unobserve() {}
     disconnect() {}
   }
-  global.ResizeObserver = ResizeObserverMock;
+  global.ResizeObserver = ResizeObserverMock
 }
 
 /**
@@ -98,7 +98,7 @@ export function setupMatchMediaMock(matches = false) {
       removeEventListener: jest.fn(),
       dispatchEvent: jest.fn(),
     })),
-  });
+  })
 }
 
 /**
@@ -109,5 +109,5 @@ export function setupScrollYMock(value = 0) {
   Object.defineProperty(window, 'scrollY', {
     writable: true,
     value,
-  });
+  })
 }

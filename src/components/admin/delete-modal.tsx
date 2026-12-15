@@ -1,9 +1,9 @@
-"use client";
+'use client'
 
-import { useTransition } from "react";
+import { useTransition } from 'react'
 
-import { Spinner } from "@/components/primitives/spinner";
-import { Button } from "@/components/ui/button";
+import { Spinner } from '@/components/primitives/spinner'
+import { Button } from '@/components/ui/button'
 import {
   Dialog,
   DialogContent,
@@ -11,14 +11,14 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from '@/components/ui/dialog'
 
 interface DeleteModalProps {
-  close: () => void;
-  isOpen: boolean;
-  title: string;
-  subtitle: string;
-  deleteFile: () => Promise<void>;
+  close: () => void
+  isOpen: boolean
+  title: string
+  subtitle: string
+  deleteFile: () => Promise<void>
 }
 
 export default function DeleteModal({
@@ -28,7 +28,7 @@ export default function DeleteModal({
   subtitle,
   deleteFile,
 }: DeleteModalProps) {
-  const [isPending, startTransition] = useTransition();
+  const [isPending, startTransition] = useTransition()
 
   return (
     <Dialog open={isOpen} onOpenChange={close}>
@@ -38,28 +38,24 @@ export default function DeleteModal({
           <DialogDescription>{subtitle}</DialogDescription>
         </DialogHeader>
         <div></div>
-        <DialogFooter className="flex flex-row justify-end gap-4">
-          <Button
-            variant="secondary"
-            onClick={close}
-            className="w-24"
-          >
+        <DialogFooter className='flex flex-row justify-end gap-4'>
+          <Button variant='secondary' onClick={close} className='w-24'>
             Cancel
           </Button>
           <Button
-            variant="secondary"
+            variant='secondary'
             onClick={() =>
               startTransition(async () => {
-                await deleteFile();
-                close();
+                await deleteFile()
+                close()
               })
             }
-            className="hover:bg-danger w-24"
+            className='hover:bg-danger w-24'
           >
-            {isPending ? <Spinner /> : "Accept"}
+            {isPending ? <Spinner /> : 'Accept'}
           </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-"use client";
+'use client'
 
 import {
   Control,
@@ -8,47 +8,47 @@ import {
   UseFormReset,
   UseFormTrigger,
   UseFormWatch,
-} from "react-hook-form";
-import { toast } from "sonner";
-import { create } from "zustand";
+} from 'react-hook-form'
+import { toast } from 'sonner'
+import { create } from 'zustand'
 
-import { FALLBACK_IMG } from "@/lib/constants";
+import { FALLBACK_IMG } from '@/lib/constants'
 
-import { useProjectStore } from "./use-project-store";
+import { useProjectStore } from './use-project-store'
 
-import type { Action, IProjectFull } from "@/lib/types";
-import type { TProjectForm } from "@/lib/validations";
+import type { Action, IProjectFull } from '@/lib/types'
+import type { TProjectForm } from '@/lib/validations'
 
 type ProjectFormState = {
-  isPending: boolean;
-  project: IProjectFull | undefined;
-  register: UseFormRegister<TProjectForm> | null;
-  control: Control<TProjectForm> | null;
-  errors: FieldErrors<TProjectForm>;
-  watch: UseFormWatch<TProjectForm> | null;
-  getValues: UseFormGetValues<TProjectForm> | null;
-  trigger: UseFormTrigger<TProjectForm> | null;
-  resetForm: UseFormReset<TProjectForm> | null;
-};
+  isPending: boolean
+  project: IProjectFull | undefined
+  register: UseFormRegister<TProjectForm> | null
+  control: Control<TProjectForm> | null
+  errors: FieldErrors<TProjectForm>
+  watch: UseFormWatch<TProjectForm> | null
+  getValues: UseFormGetValues<TProjectForm> | null
+  trigger: UseFormTrigger<TProjectForm> | null
+  resetForm: UseFormReset<TProjectForm> | null
+}
 
 type ProjectFormActions = {
-  setIsPending: (isPending: boolean) => void;
-  setProject: (project: IProjectFull | undefined) => void;
+  setIsPending: (isPending: boolean) => void
+  setProject: (project: IProjectFull | undefined) => void
   setFormMethods: (methods: {
-    register: UseFormRegister<TProjectForm>;
-    control: Control<TProjectForm>;
-    errors: FieldErrors<TProjectForm>;
-    watch: UseFormWatch<TProjectForm>;
-    getValues: UseFormGetValues<TProjectForm>;
-    trigger: UseFormTrigger<TProjectForm>;
-    resetForm: UseFormReset<TProjectForm>;
-  }) => void;
-  setErrors: (errors: FieldErrors<TProjectForm>) => void;
-  onSubmit: (actionType: Action, categoryId: string) => Promise<void>;
-  reset: () => void;
-};
+    register: UseFormRegister<TProjectForm>
+    control: Control<TProjectForm>
+    errors: FieldErrors<TProjectForm>
+    watch: UseFormWatch<TProjectForm>
+    getValues: UseFormGetValues<TProjectForm>
+    trigger: UseFormTrigger<TProjectForm>
+    resetForm: UseFormReset<TProjectForm>
+  }) => void
+  setErrors: (errors: FieldErrors<TProjectForm>) => void
+  onSubmit: (actionType: Action, categoryId: string) => Promise<void>
+  reset: () => void
+}
 
-type ProjectFormStore = ProjectFormState & ProjectFormActions;
+type ProjectFormStore = ProjectFormState & ProjectFormActions
 
 const initialState: ProjectFormState = {
   isPending: false,
@@ -60,7 +60,7 @@ const initialState: ProjectFormState = {
   getValues: null,
   trigger: null,
   resetForm: null,
-};
+}
 
 export const useProjectFormStore = create<ProjectFormStore>((set, get) => ({
   ...initialState,
@@ -83,42 +83,41 @@ export const useProjectFormStore = create<ProjectFormStore>((set, get) => ({
   setErrors: (errors) => set({ errors }),
 
   onSubmit: async (actionType, categoryId) => {
-    const { trigger, getValues, project } = get();
+    const { trigger, getValues, project } = get()
 
     if (!trigger || !getValues) {
-      if (process.env.NODE_ENV === "development") {
-        console.error("Form methods not initialized");
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Form methods not initialized')
       }
-      return;
+      return
     }
 
-    set({ isPending: true });
+    set({ isPending: true })
 
     try {
-      const result = await trigger();
+      const result = await trigger()
       if (!result) {
         const errorMessage =
-          "Form validation failed. Please check the highlighted fields and try again.";
-        toast.error(errorMessage);
-        console.warn(errorMessage);
-        return;
+          'Form validation failed. Please check the highlighted fields and try again.'
+        toast.error(errorMessage)
+        console.warn(errorMessage)
+        return
       }
 
-      const projectValues = getValues();
-      projectValues.image = projectValues.image ?? FALLBACK_IMG;
+      const projectValues = getValues()
+      projectValues.image = projectValues.image ?? FALLBACK_IMG
 
-      const { createProjectByCategoryId, handleEditProject } =
-        useProjectStore.getState();
+      const { createProjectByCategoryId, handleEditProject } = useProjectStore.getState()
 
-      if (actionType === "add") {
-        await createProjectByCategoryId(projectValues, categoryId);
-      } else if (actionType === "edit") {
-        await handleEditProject(project?.id ?? "", projectValues, categoryId);
+      if (actionType === 'add') {
+        await createProjectByCategoryId(projectValues, categoryId)
+      } else if (actionType === 'edit') {
+        await handleEditProject(project?.id ?? '', projectValues, categoryId)
       }
     } finally {
-      set({ isPending: false });
+      set({ isPending: false })
     }
   },
 
   reset: () => set(initialState),
-}));
+}))

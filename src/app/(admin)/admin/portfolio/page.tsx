@@ -1,41 +1,39 @@
-import { Suspense } from "react";
+import { Suspense } from 'react'
 
-import AdminPageTitle from "@/components/admin/admin-page-title";
-import AdminSection from "@/components/admin/admin-section";
-import MainHeader from "@/components/admin/main-header";
+import AdminPageTitle from '@/components/admin/admin-page-title'
+import AdminSection from '@/components/admin/admin-section'
+import MainHeader from '@/components/admin/main-header'
 
-import PortfolioExplorer from "./components/portfolio-explorer";
-import Loading from "./loading";
+import PortfolioExplorer from './components/portfolio-explorer'
+import Loading from './loading'
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic'
 
 type Props = {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-};
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}
 
 async function Portfolio({ searchParams }: Props) {
-  const params = await searchParams;
-  const category = params.category as string;
+  const params = await searchParams
+  const category = params.category as string
 
   const breadcrumbLinks = [
     {
-      name: "Portfolio",
+      name: 'Portfolio',
     },
-  ];
+  ]
 
   return (
     <>
       <MainHeader breadcrumbLinks={breadcrumbLinks} />
       <Suspense fallback={<Loading />}>
         <AdminSection>
-          <AdminPageTitle title="Portfolio" />
-          <PortfolioExplorer
-            defaultCategory={category || "web-development"}
-          />
+          <AdminPageTitle title='Portfolio' />
+          <PortfolioExplorer defaultCategory={category || 'web-development'} />
         </AdminSection>
       </Suspense>
     </>
-  );
+  )
 }
 
-export default Portfolio;
+export default Portfolio

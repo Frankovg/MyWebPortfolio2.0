@@ -1,34 +1,36 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 
 import {
   mockNextImage,
   mockNextLink,
   setupMatchMediaMock,
   setupScrollYMock,
-} from '@/__mocks__/test-utils';
-import { ROUTES, SOCIAL_ICONS } from '@/lib/constants';
+} from '@/__mocks__/test-utils'
+import { ROUTES, SOCIAL_ICONS } from '@/lib/constants'
 
-import Navbar from '../navbar';
+import Navbar from '../navbar'
 
-const mockPush = jest.fn();
+const mockPush = jest.fn()
 jest.mock('next/navigation', () => ({
   useRouter: () => ({
     push: mockPush,
+    refresh: jest.fn(),
   }),
   usePathname: () => '/home',
-}));
+}))
 
-jest.mock('next/image', () => mockNextImage);
-jest.mock('next/link', () => mockNextLink);
+jest.mock('next/image', () => mockNextImage)
+jest.mock('next/link', () => mockNextLink)
 
-const mockUseSession = jest.fn();
+const mockUseSession = jest.fn()
 jest.mock('@/lib/auth-client', () => ({
   useSession: () => mockUseSession(),
   authClient: {
     useSession: () => mockUseSession(),
+    signOut: jest.fn(),
   },
-}));
+}))
 
 jest.mock('@/stores/use-downloads-store', () => ({
   useDownloadsStore: (selector?: (state: unknown) => unknown) => {
@@ -49,14 +51,10 @@ jest.mock('@/stores/use-downloads-store', () => ({
       addNewFile: jest.fn(),
       handleDeleteFile: jest.fn(),
       handleEditFile: jest.fn(),
-    };
-    return selector ? selector(state) : state;
+    }
+    return selector ? selector(state) : state
   },
-}));
-
-jest.mock('@/actions/user-actions', () => ({
-  logOut: jest.fn(),
-}));
+}))
 
 describe('Navbar', () => {
   const adminSessionData = {
@@ -79,7 +77,7 @@ describe('Navbar', () => {
       isActive: true,
       image: null,
     },
-  };
+  }
 
   const nonAdminSessionData = {
     session: {
@@ -101,301 +99,298 @@ describe('Navbar', () => {
       isActive: true,
       image: null,
     },
-  };
+  }
 
-  const mockAnonymous = () =>
-    mockUseSession.mockReturnValue({ data: null, isPending: false });
+  const mockAnonymous = () => mockUseSession.mockReturnValue({ data: null, isPending: false })
   const mockAdmin = () =>
-    mockUseSession.mockReturnValue({ data: adminSessionData, isPending: false });
+    mockUseSession.mockReturnValue({ data: adminSessionData, isPending: false })
   const mockNonAdmin = () =>
-    mockUseSession.mockReturnValue({ data: nonAdminSessionData, isPending: false });
+    mockUseSession.mockReturnValue({ data: nonAdminSessionData, isPending: false })
 
   beforeEach(() => {
-    jest.clearAllMocks();
-    setupMatchMediaMock();
-    setupScrollYMock(0);
-    mockAnonymous();
-  });
+    jest.clearAllMocks()
+    setupMatchMediaMock()
+    setupScrollYMock(0)
+    mockAnonymous()
+  })
 
   describe('Rendering', () => {
     it('should render the navbar', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      const navElements = screen.getAllByRole('navigation');
-      expect(navElements.length).toBeGreaterThanOrEqual(1);
-      expect(navElements[0]).toBeInTheDocument();
-    });
+      const navElements = screen.getAllByRole('navigation')
+      expect(navElements.length).toBeGreaterThanOrEqual(1)
+      expect(navElements[0]).toBeInTheDocument()
+    })
 
     it('should render the logo', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      const logo = screen.getByAltText('Franco Amoroso Web Portfolio logo');
-      expect(logo).toBeInTheDocument();
-    });
+      const logo = screen.getByAltText('Franco Amoroso Web Portfolio logo')
+      expect(logo).toBeInTheDocument()
+    })
 
     it('should render navigation links from ROUTES (except last one)', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      const routesToShow = ROUTES.slice(0, -1);
+      const routesToShow = ROUTES.slice(0, -1)
       routesToShow.forEach((route) => {
-        expect(screen.getByText(route.label)).toBeInTheDocument();
-      });
-    });
+        expect(screen.getByText(route.label)).toBeInTheDocument()
+      })
+    })
 
     it('should render Downloads menu link', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      expect(screen.getByText('Downloads')).toBeInTheDocument();
-    });
+      expect(screen.getByText('Downloads')).toBeInTheDocument()
+    })
 
     it('should render About me link', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      const aboutMeLinks = screen.getAllByText('About me');
-      expect(aboutMeLinks.length).toBeGreaterThan(0);
-    });
+      const aboutMeLinks = screen.getAllByText('About me')
+      expect(aboutMeLinks.length).toBeGreaterThan(0)
+    })
 
     it('should render social links', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
       SOCIAL_ICONS.forEach((social) => {
         if (social.href) {
-          const socialLink = screen.getByRole('link', { name: social.name });
-          expect(socialLink).toHaveAttribute('href', social.href);
+          const socialLink = screen.getByRole('link', { name: social.name })
+          expect(socialLink).toHaveAttribute('href', social.href)
         }
-      });
-    });
+      })
+    })
 
     it("should render Let's Connect link", () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      expect(screen.getByText("Let's Connect")).toBeInTheDocument();
-    });
+      expect(screen.getByText("Let's Connect")).toBeInTheDocument()
+    })
 
     it('should render mobile menu button', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      const mobileMenuButton = screen.getByRole('button', { name: /navigation menu/i });
-      expect(mobileMenuButton).toBeInTheDocument();
-    });
-  });
+      const mobileMenuButton = screen.getByRole('button', { name: /navigation menu/i })
+      expect(mobileMenuButton).toBeInTheDocument()
+    })
+  })
 
   describe('User session - Not logged in', () => {
     it('should render login link when not logged in', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      expect(screen.getByText('Login')).toBeInTheDocument();
-    });
+      expect(screen.getByText('Login')).toBeInTheDocument()
+    })
 
     it('should not render admin link when not logged in', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      expect(screen.queryByText('Admin')).not.toBeInTheDocument();
-    });
+      expect(screen.queryByText('Admin')).not.toBeInTheDocument()
+    })
 
     it('should not render logout button when not logged in', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      expect(screen.queryByText('Logout')).not.toBeInTheDocument();
-    });
-  });
+      expect(screen.queryByText('Logout')).not.toBeInTheDocument()
+    })
+  })
 
   describe('User session - Logged in as admin', () => {
     beforeEach(() => {
-      mockAdmin();
-    });
+      mockAdmin()
+    })
 
     it('should render admin link when logged in as admin', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      expect(screen.getByText('Admin')).toBeInTheDocument();
-    });
+      expect(screen.getByText('Admin')).toBeInTheDocument()
+    })
 
     it('should render logout button when logged in', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      expect(screen.getByText('Logout')).toBeInTheDocument();
-    });
+      expect(screen.getByText('Logout')).toBeInTheDocument()
+    })
 
     it('should not render login link when logged in', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      expect(screen.queryByText('Login')).not.toBeInTheDocument();
-    });
+      expect(screen.queryByText('Login')).not.toBeInTheDocument()
+    })
 
     it('should display admin access message for admin users', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
       const messageElement = screen.getByText((_, element) => {
-        return element?.getAttribute('data-desktop') === 'Welcome back! You have admin access.';
-      });
-      expect(messageElement).toBeInTheDocument();
-    });
-  });
+        return element?.getAttribute('data-desktop') === 'Welcome back! You have admin access.'
+      })
+      expect(messageElement).toBeInTheDocument()
+    })
+  })
 
   describe('User session - Logged in as non-admin', () => {
     beforeEach(() => {
-      mockNonAdmin();
-    });
+      mockNonAdmin()
+    })
 
     it('should display demo account message for non-admin users', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
       const messageElement = screen.getByText((_, element) => {
-        return element?.getAttribute('data-desktop') === 'Welcome! This is a demo account with restricted access.';
-      });
-      expect(messageElement).toBeInTheDocument();
-    });
-  });
+        return (
+          element?.getAttribute('data-desktop') ===
+          'Welcome! This is a demo account with restricted access.'
+        )
+      })
+      expect(messageElement).toBeInTheDocument()
+    })
+  })
 
   describe('Scroll behavior', () => {
     it('should have transparent background initially', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      const navElements = screen.getAllByRole('navigation');
-      const mainNav = navElements[0];
-      expect(mainNav).toHaveClass('bg-transparent');
-      expect(mainNav).toHaveClass('py-8');
-    });
+      const navElements = screen.getAllByRole('navigation')
+      const mainNav = navElements[0]
+      expect(mainNav).toHaveClass('bg-transparent')
+      expect(mainNav).toHaveClass('py-8')
+    })
 
     it('should change background when scrolled past 50px', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
       Object.defineProperty(window, 'scrollY', {
         writable: true,
         value: 100,
-      });
-      fireEvent.scroll(window);
+      })
+      fireEvent.scroll(window)
 
-      const navElements = screen.getAllByRole('navigation');
-      const mainNav = navElements[0];
-      expect(mainNav).toHaveClass('bg-background');
-      expect(mainNav).toHaveClass('py-5');
-    });
+      const navElements = screen.getAllByRole('navigation')
+      const mainNav = navElements[0]
+      expect(mainNav).toHaveClass('bg-background')
+      expect(mainNav).toHaveClass('py-5')
+    })
 
     it('should revert to transparent when scrolled back to top', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
       Object.defineProperty(window, 'scrollY', {
         writable: true,
         value: 100,
-      });
-      fireEvent.scroll(window);
+      })
+      fireEvent.scroll(window)
 
       Object.defineProperty(window, 'scrollY', {
         writable: true,
         value: 0,
-      });
-      fireEvent.scroll(window);
+      })
+      fireEvent.scroll(window)
 
-      const navElements = screen.getAllByRole('navigation');
-      const mainNav = navElements[0];
-      expect(mainNav).toHaveClass('bg-transparent');
-    });
-  });
+      const navElements = screen.getAllByRole('navigation')
+      const mainNav = navElements[0]
+      expect(mainNav).toHaveClass('bg-transparent')
+    })
+  })
 
   describe('Mobile menu interaction', () => {
     it('should open mobile menu when button is clicked', async () => {
-      const user = userEvent.setup();
-      render(<Navbar />);
+      const user = userEvent.setup()
+      render(<Navbar />)
 
-      const mobileMenuButton = screen.getByRole('button', { name: /navigation menu/i });
-      await user.click(mobileMenuButton);
+      const mobileMenuButton = screen.getByRole('button', { name: /navigation menu/i })
+      await user.click(mobileMenuButton)
 
       // The Sheet component should now be open - check for Sheet content
       // MobileMenu renders a Sheet with navigation links
-      expect(screen.getByRole('dialog')).toBeInTheDocument();
-    });
+      expect(screen.getByRole('dialog')).toBeInTheDocument()
+    })
 
     it('should close mobile menu when close button is clicked', async () => {
-      const user = userEvent.setup();
-      render(<Navbar />);
+      const user = userEvent.setup()
+      render(<Navbar />)
 
-      const mobileMenuButton = screen.getByRole('button', { name: /navigation menu/i });
-      await user.click(mobileMenuButton);
+      const mobileMenuButton = screen.getByRole('button', { name: /navigation menu/i })
+      await user.click(mobileMenuButton)
 
-      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(screen.getByRole('dialog')).toBeInTheDocument()
 
-      const closeButton = screen.getByRole('button', { name: /close/i });
-      await user.click(closeButton);
+      const closeButton = screen.getByRole('button', { name: /close/i })
+      await user.click(closeButton)
 
-      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    });
-  });
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    })
+  })
 
   describe('Navigation links', () => {
     it('should have correct href for logo link', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      const logoLink = screen.getByAltText('Franco Amoroso Web Portfolio logo').closest('a');
-      expect(logoLink).toHaveAttribute('href', '/');
-    });
+      const logoLink = screen.getByAltText('Franco Amoroso Web Portfolio logo').closest('a')
+      expect(logoLink).toHaveAttribute('href', '/')
+    })
 
     it("should have correct href for Let's Connect link", () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      const connectLink = screen.getByText("Let's Connect").closest('a');
-      expect(connectLink).toHaveAttribute('href', '/contact');
-    });
+      const connectLink = screen.getByText("Let's Connect").closest('a')
+      expect(connectLink).toHaveAttribute('href', '/contact')
+    })
 
     it('should have correct href for About me link', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      const aboutMeLinks = screen.getAllByText('About me');
+      const aboutMeLinks = screen.getAllByText('About me')
       const standaloneAboutMe = aboutMeLinks.find(
-        (link) => link.closest('a')?.getAttribute('href') === '/about-me'
-      );
-      expect(standaloneAboutMe).toBeInTheDocument();
-    });
-  });
+        (link) => link.closest('a')?.getAttribute('href') === '/about-me',
+      )
+      expect(standaloneAboutMe).toBeInTheDocument()
+    })
+  })
 
   describe('Accessibility', () => {
     it('should have navigation landmark', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      const navElements = screen.getAllByRole('navigation');
-      expect(navElements.length).toBeGreaterThanOrEqual(1);
-    });
+      const navElements = screen.getAllByRole('navigation')
+      expect(navElements.length).toBeGreaterThanOrEqual(1)
+    })
 
     it('should have accessible mobile menu button', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
-      const mobileMenuButton = screen.getByRole('button', { name: /navigation menu/i });
-      expect(mobileMenuButton).toHaveAttribute('type', 'button');
-      expect(mobileMenuButton).toHaveAttribute('aria-label', 'Navigation menu');
-    });
+      const mobileMenuButton = screen.getByRole('button', { name: /navigation menu/i })
+      expect(mobileMenuButton).toHaveAttribute('type', 'button')
+      expect(mobileMenuButton).toHaveAttribute('aria-label', 'Navigation menu')
+    })
 
     it('should have accessible social links with target blank', () => {
-      render(<Navbar />);
+      render(<Navbar />)
 
       SOCIAL_ICONS.forEach((social) => {
         if (social.href) {
-          const links = screen.getAllByRole('link');
-          const socialLink = links.find(
-            (link) => link.getAttribute('href') === social.href
-          );
+          const links = screen.getAllByRole('link')
+          const socialLink = links.find((link) => link.getAttribute('href') === social.href)
           if (socialLink) {
-            expect(socialLink).toHaveAttribute('target', '_blank');
-            expect(socialLink).toHaveAttribute('rel', 'noopener noreferrer');
+            expect(socialLink).toHaveAttribute('target', '_blank')
+            expect(socialLink).toHaveAttribute('rel', 'noopener noreferrer')
           }
         }
-      });
-    });
-  });
+      })
+    })
+  })
 
   describe('Cleanup', () => {
     it('should remove scroll event listener on unmount', () => {
-      const removeEventListenerSpy = jest.spyOn(window, 'removeEventListener');
+      const removeEventListenerSpy = jest.spyOn(window, 'removeEventListener')
 
-      const { unmount } = render(<Navbar />);
-      unmount();
+      const { unmount } = render(<Navbar />)
+      unmount()
 
-      expect(removeEventListenerSpy).toHaveBeenCalledWith(
-        'scroll',
-        expect.any(Function)
-      );
+      expect(removeEventListenerSpy).toHaveBeenCalledWith('scroll', expect.any(Function))
 
-      removeEventListenerSpy.mockRestore();
-    });
-  });
-});
+      removeEventListenerSpy.mockRestore()
+    })
+  })
+})

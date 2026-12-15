@@ -1,6 +1,5 @@
-import { Button } from "@/components/ui/button"
-import { Play } from "@/icons/lucide"
-
+import { Button } from '@/components/ui/button'
+import { Play } from '@/icons/lucide'
 
 type LinkButtonsProps = {
   data: {
@@ -13,18 +12,13 @@ function LinkButtons({ data }: LinkButtonsProps) {
   return (
     <>
       {data.map((item) => (
-        <a
-          key={item.url}
-          href={item.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a key={item.url} href={item.url} target='_blank' rel='noopener noreferrer'>
           <Button
-            className="w-fit min-w-40 mx-1 text-lg font-semibold text-white"
-            variant="secondary"
-            size="default"
+            className='w-fit min-w-40 mx-1 text-lg font-semibold text-white'
+            variant='secondary'
+            size='default'
           >
-            <Play className="w-4 h-4 mr-2" />
+            <Play className='w-4 h-4 mr-2' />
             {item.name}
           </Button>
         </a>
