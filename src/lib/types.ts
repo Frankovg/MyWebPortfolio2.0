@@ -45,6 +45,11 @@ export interface ICategoryWithProjectsAdmin extends Category {
   projects: Project[]
 }
 
+// Dashboard chart data: project totals per category (published and hidden)
+export type CategoryProjectCount = Pick<Category, 'id' | 'name'> & {
+  projectCount: number
+}
+
 export type Action = 'add' | 'delete' | 'edit'
 
 type PayloadCreate = ProjectEssentials & { categoryId: string }

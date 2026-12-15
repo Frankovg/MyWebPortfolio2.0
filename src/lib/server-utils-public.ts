@@ -45,14 +45,22 @@ export const getCategories = unstable_cache(
 
 export const getCategoriesForChart = unstable_cache(
   async () => {
+    // The chart only needs how many projects (published or not) each category has:
+    // count them in the database instead of loading every project row.
     const categories = await prisma.category.findMany({
-      include: {
-        projects: true,
+      select: {
+        id: true,
+        name: true,
+        _count: { select: { projects: true } },
       },
     })
-    return categories
+    return categories.map(({ _count, ...category }) => ({
+      ...category,
+      projectCount: _count.projects,
+    }))
   },
-  ['categories-chart'],
+  // Key changed with the return shape so a stale cached entry is never reused
+  ['categories-chart-count'],
   { revalidate: CACHE_DURATION.categories, tags: [CACHE_TAGS.categories] },
 )
 
