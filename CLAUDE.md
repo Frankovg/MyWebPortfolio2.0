@@ -10,8 +10,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # Development
 pnpm dev                 # Start Next.js dev server
 pnpm build               # Production build
-pnpm lint                # Run ESLint
-pnpm lint:fix            # Auto-fix ESLint issues
+pnpm lint                # Run Oxlint (config in .oxlintrc.json)
+pnpm lint:fix            # Auto-fix Oxlint issues
+pnpm format              # Format with oxfmt (also sorts imports; config in .oxfmtrc.json)
+pnpm format:check        # Check formatting (runs in CI)
 
 # Testing
 pnpm test                # Run all Jest tests
@@ -51,9 +53,9 @@ pnpm prisma studio       # Visual DB editor (port 5555)
 **Validations**: Zod schemas centralized in `src/lib/validations.ts`. Shared between server actions and client forms.
 
 **Auth**: BetterAuth with email/password. User model has `isAdmin` and `isActive` flags. Route protection has two layers:
-- `src/proxy.ts` — Next.js 16 proxy (replaces middleware). Redirects unauthenticated users away from `/admin` and logged-in users away from `/login`.
-- `src/lib/check-auth.ts` — returns session for server components (used in layouts to pass session to Navbar)
-- `src/lib/server-utils-admin.ts` — `checkAuth()` redirects unauthenticated users (used in admin data queries)
+- `src/proxy.ts` — Next.js 16 proxy (replaces middleware). Optimistic, cookie-only check (`getSessionCookie`, no DB query): redirects visitors without a session cookie away from `/admin`. It does not validate the session.
+- `src/lib/check-auth.ts` — the real check: returns the session, or `null` if it is missing, revoked or the account is inactive. Reads the DB (bypasses BetterAuth's `cookieCache`) and is wrapped in React `cache()`, so one lookup per request. Used by server actions and by the `/login` page (redirects logged-in users to `/admin`).
+- `src/lib/server-utils-admin.ts` — `checkAuth()` reuses the cached lookup and redirects to `/login` when there is no valid session (used in the admin layout and data queries)
 
 **Images**: Remote images from Cloudinary (`res.cloudinary.com`) and Google Drive are configured in `next.config.ts`.
 
@@ -65,7 +67,7 @@ pnpm prisma studio       # Visual DB editor (port 5555)
 
 **Admin Layout**: Uses shadcn sidebar (`SidebarProvider` + `AppSidebar`) in `src/app/(admin)/admin/layout.tsx`.
 
-**ESLint Import Ordering**: Enforced order: builtin → external → internal → parent → sibling → index → type, with blank lines between groups and alphabetical sorting. `import/no-cycle` is enabled with `maxDepth: 10`.
+**Linting and formatting**: Oxlint (`.oxlintrc.json`) replaces ESLint; `import/no-cycle` (`maxDepth: 10`) and `import/no-duplicates` run natively. Import order is not a lint rule: oxfmt (`.oxfmtrc.json`) sorts imports as builtin → external → internal (`@/`) → parent → sibling → index → type, with blank lines between groups. oxfmt also enforces single quotes and no semicolons; run `pnpm format` after editing.
 
 ## Sentry (Error Monitoring & Tracing)
 

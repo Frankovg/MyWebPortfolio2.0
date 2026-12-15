@@ -1,23 +1,23 @@
-"use client";
+'use client'
 
-import * as Sentry from "@sentry/nextjs";
-import NextError from "next/error";
-import { useEffect } from "react";
+import * as Sentry from '@sentry/nextjs'
+import NextError from 'next/error'
+import { useEffect } from 'react'
 
 export default function GlobalError({ error }: { error: Error }) {
-  if (process.env.NODE_ENV === "development") {
+  if (process.env.NODE_ENV === 'development') {
     console.error(error)
   }
 
   useEffect(() => {
-    Sentry.captureException(error);
-  }, [error]);
+    Sentry.captureException(error)
+  }, [error])
 
   return (
-    <html lang="en">
+    <html lang='en'>
       <body>
         <NextError statusCode={0} />
       </body>
     </html>
-  );
+  )
 }

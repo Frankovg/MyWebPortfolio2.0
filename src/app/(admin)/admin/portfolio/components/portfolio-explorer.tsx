@@ -1,21 +1,19 @@
-"use client";
+'use client'
 
-import { useProjectStore } from "@/stores/use-project-store";
+import { useProjectStore } from '@/stores/use-project-store'
 
-import PortfolioContent from "./portfolio-content";
-import PortfolioTabsList from "./portfolio-tabs-list";
-import PortfolioTabsWrapper from "./portfolio-tabs-wrapper";
+import PortfolioContent from './portfolio-content'
+import PortfolioTabsList from './portfolio-tabs-list'
+import PortfolioTabsWrapper from './portfolio-tabs-wrapper'
 
 type PortfolioExplorerProps = {
-  defaultCategory: string;
-};
+  defaultCategory: string
+}
 
-function PortfolioExplorer({
-  defaultCategory,
-}: PortfolioExplorerProps) {
-  const categories = useProjectStore((state) => state.categories);
+function PortfolioExplorer({ defaultCategory }: PortfolioExplorerProps) {
+  const categories = useProjectStore((state) => state.categories)
 
-  if (!categories) throw new Error("Error fetching categories")
+  if (!categories) throw new Error('Error fetching categories')
 
   return (
     <PortfolioTabsWrapper defaultCategory={defaultCategory}>
@@ -24,7 +22,7 @@ function PortfolioExplorer({
         <PortfolioContent key={category.id} content={category} />
       ))}
     </PortfolioTabsWrapper>
-  );
+  )
 }
 
-export default PortfolioExplorer;
+export default PortfolioExplorer

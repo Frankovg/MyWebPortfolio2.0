@@ -1,72 +1,69 @@
-"use client";
+'use client'
 
-import { Controller } from "react-hook-form";
+import { Controller } from 'react-hook-form'
 
-import { LabelLink } from "@/components/admin/label-link";
-import FormFieldError from "@/components/primitives/form-field-error";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { useProjectFormStore } from "@/stores/use-project-form-store";
+import { LabelLink } from '@/components/admin/label-link'
+import FormFieldError from '@/components/primitives/form-field-error'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { useProjectFormStore } from '@/stores/use-project-form-store'
 
 export function EntitiesSection() {
-  const { control, watch, getValues, errors } = useProjectFormStore();
+  const { control, watch, getValues, errors } = useProjectFormStore()
 
-  if (!control || !watch || !getValues) return null;
+  if (!control || !watch || !getValues) return null
 
   return (
-    <section className="px-6 pt-4 pb-8 w-full space-y-6 border border-darkPrimary">
-      <h2 className="text-xl font-bold">Entities</h2>
-      <div className="w-full flex flex-col lg:flex-row gap-6">
-        <div className="relative flex flex-col gap-2 w-full lg:w-1/2">
+    <section className='px-6 pt-4 pb-8 w-full space-y-6 border border-darkPrimary'>
+      <h2 className='text-xl font-bold'>Entities</h2>
+      <div className='w-full flex flex-col lg:flex-row gap-6'>
+        <div className='relative flex flex-col gap-2 w-full lg:w-1/2'>
           <Controller
-            name="company"
+            name='company'
             control={control}
             render={({ field }) => (
               <>
-                <Label htmlFor="company">Company Name</Label>
+                <Label htmlFor='company'>Company Name</Label>
                 <Input
-                  id="company"
+                  id='company'
                   {...field}
-                  value={field.value ?? ""}
+                  value={field.value ?? ''}
                   aria-invalid={!!errors.company}
-                  aria-describedby={errors.company ? "company-error" : undefined}
+                  aria-describedby={errors.company ? 'company-error' : undefined}
                 />
                 <FormFieldError
-                  id="company-error"
+                  id='company-error'
                   message={errors.company?.message}
-                  className="absolute -bottom-4 text-secondary text-xs"
+                  className='absolute -bottom-4 text-secondary text-xs'
                 />
               </>
             )}
           />
         </div>
 
-        <div className="relative flex flex-col gap-2 w-full lg:w-1/2">
+        <div className='relative flex flex-col gap-2 w-full lg:w-1/2'>
           <Controller
-            name="companyUrl"
+            name='companyUrl'
             control={control}
             render={({ field }) => (
               <>
-                <Label htmlFor="companyUrl">
+                <Label htmlFor='companyUrl'>
                   Company Url
-                  {watch("companyUrl")?.includes("https://") && (
-                    <LabelLink
-                      href={getValues("companyUrl") || ""}
-                      label="Open Website"
-                    />
+                  {watch('companyUrl')?.includes('https://') && (
+                    <LabelLink href={getValues('companyUrl') || ''} label='Open Website' />
                   )}
                 </Label>
                 <Input
-                  id="companyUrl"
+                  id='companyUrl'
                   {...field}
-                  value={field.value ?? ""}
+                  value={field.value ?? ''}
                   aria-invalid={!!errors.companyUrl}
-                  aria-describedby={errors.companyUrl ? "companyUrl-error" : undefined}
+                  aria-describedby={errors.companyUrl ? 'companyUrl-error' : undefined}
                 />
                 <FormFieldError
-                  id="companyUrl-error"
+                  id='companyUrl-error'
                   message={errors.companyUrl?.message}
-                  className="absolute -bottom-4 text-secondary text-xs"
+                  className='absolute -bottom-4 text-secondary text-xs'
                 />
               </>
             )}
@@ -74,57 +71,54 @@ export function EntitiesSection() {
         </div>
       </div>
 
-      <div className="w-full flex flex-col lg:flex-row gap-6">
-        <div className="relative flex flex-col gap-2 w-full lg:w-1/2">
+      <div className='w-full flex flex-col lg:flex-row gap-6'>
+        <div className='relative flex flex-col gap-2 w-full lg:w-1/2'>
           <Controller
-            name="client"
+            name='client'
             control={control}
             render={({ field }) => (
               <>
-                <Label htmlFor="client">Client Name</Label>
+                <Label htmlFor='client'>Client Name</Label>
                 <Input
-                  id="client"
+                  id='client'
                   {...field}
-                  value={field.value ?? ""}
+                  value={field.value ?? ''}
                   aria-invalid={!!errors.client}
-                  aria-describedby={errors.client ? "client-error" : undefined}
+                  aria-describedby={errors.client ? 'client-error' : undefined}
                 />
                 <FormFieldError
-                  id="client-error"
+                  id='client-error'
                   message={errors.client?.message}
-                  className="absolute -bottom-4 text-secondary text-xs"
+                  className='absolute -bottom-4 text-secondary text-xs'
                 />
               </>
             )}
           />
         </div>
 
-        <div className="relative flex flex-col gap-2 w-full lg:w-1/2">
+        <div className='relative flex flex-col gap-2 w-full lg:w-1/2'>
           <Controller
-            name="clientUrl"
+            name='clientUrl'
             control={control}
             render={({ field }) => (
               <>
-                <Label htmlFor="clientUrl">
+                <Label htmlFor='clientUrl'>
                   Client Url
-                  {watch("clientUrl")?.includes("https://") && (
-                    <LabelLink
-                      href={getValues("clientUrl") || ""}
-                      label="Open Website"
-                    />
+                  {watch('clientUrl')?.includes('https://') && (
+                    <LabelLink href={getValues('clientUrl') || ''} label='Open Website' />
                   )}
                 </Label>
                 <Input
-                  id="clientUrl"
+                  id='clientUrl'
                   {...field}
-                  value={field.value ?? ""}
+                  value={field.value ?? ''}
                   aria-invalid={!!errors.clientUrl}
-                  aria-describedby={errors.clientUrl ? "clientUrl-error" : undefined}
+                  aria-describedby={errors.clientUrl ? 'clientUrl-error' : undefined}
                 />
                 <FormFieldError
-                  id="clientUrl-error"
+                  id='clientUrl-error'
                   message={errors.clientUrl?.message}
-                  className="absolute -bottom-4 text-secondary text-xs"
+                  className='absolute -bottom-4 text-secondary text-xs'
                 />
               </>
             )}
@@ -132,5 +126,5 @@ export function EntitiesSection() {
         </div>
       </div>
     </section>
-  );
+  )
 }

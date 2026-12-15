@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 
 import { getCategories } from '@/lib/server-utils-public'
 
-export const revalidate = 86400;
+export const revalidate = 86400
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://franamoroso.com'
@@ -52,8 +52,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const categories = await getCategories()
     const projectRoutes: MetadataRoute.Sitemap = []
 
-    categories.forEach(category => {
-      category.projects.forEach(project => {
+    categories.forEach((category) => {
+      category.projects.forEach((project) => {
         projectRoutes.push({
           url: `${baseUrl}/project/${project.slug}`,
           lastModified: new Date(project.updatedAt),

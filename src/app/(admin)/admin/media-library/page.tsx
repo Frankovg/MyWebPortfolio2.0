@@ -1,17 +1,17 @@
-import { Suspense } from "react";
+import { Suspense } from 'react'
 
-import AdminPageTitle from "@/components/admin/admin-page-title";
-import AdminSection from "@/components/admin/admin-section";
-import MainHeader from "@/components/admin/main-header";
+import AdminPageTitle from '@/components/admin/admin-page-title'
+import AdminSection from '@/components/admin/admin-section'
+import MainHeader from '@/components/admin/main-header'
 
-import MediaLibraryClient from "./components/media-library-client";
-import Loading from "./loading";
+import MediaLibraryClient from './components/media-library-client'
+import Loading from './loading'
 
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic'
 
-const title = "Media Library";
+const title = 'Media Library'
 
-const breadcrumbLinks = [{ name: title }];
+const breadcrumbLinks = [{ name: title }]
 
 export default function MediaLibraryPage() {
   return (
@@ -24,5 +24,5 @@ export default function MediaLibraryPage() {
         </AdminSection>
       </Suspense>
     </>
-  );
+  )
 }

@@ -1,15 +1,15 @@
-"use client";
+'use client'
 
-import dynamic from "next/dynamic";
+import dynamic from 'next/dynamic'
 
-import type { Role } from "@/generated/prisma/client";
+import type { Role } from '@/generated/prisma/client'
 
-const ProjectChart = dynamic(() => import("./project-chart"), {
+const ProjectChart = dynamic(() => import('./project-chart'), {
   ssr: false,
-});
+})
 
 function ProjectChartLoader({ roles }: { roles: Role[] }) {
-  return <ProjectChart roles={roles} />;
+  return <ProjectChart roles={roles} />
 }
 
-export default ProjectChartLoader;
+export default ProjectChartLoader

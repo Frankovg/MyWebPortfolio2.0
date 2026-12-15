@@ -1,56 +1,53 @@
-"use client";
+'use client'
 
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react'
 
-import { NoImages } from "@/components/admin/media-picker/no-images";
-import { Switch } from "@/components/ui/switch";
+import { NoImages } from '@/components/admin/media-picker/no-images'
+import { Switch } from '@/components/ui/switch'
 
-import ImageCard from "./image-card";
+import ImageCard from './image-card'
 
-import type { MediaResource } from "@/lib/types";
-
+import type { MediaResource } from '@/lib/types'
 
 type ImageGridProps = {
-  resources: MediaResource[];
-  onDelete: (publicId: string) => Promise<void>;
-};
+  resources: MediaResource[]
+  onDelete: (publicId: string) => Promise<void>
+}
 
 export default function ImageGrid({ resources, onDelete }: ImageGridProps) {
-  const [showButtons, setShowButtons] = useState(false);
+  const [showButtons, setShowButtons] = useState(false)
 
   useEffect(() => {
-    const mql = window.matchMedia("(min-width: 1024px)");
+    const mql = window.matchMedia('(min-width: 1024px)')
     const handleChange = (e: MediaQueryListEvent | MediaQueryList) => {
-      setShowButtons(!e.matches);
-    };
-    handleChange(mql);
-    mql.addEventListener("change", handleChange);
-    return () => mql.removeEventListener("change", handleChange);
-  }, []);
+      setShowButtons(!e.matches)
+    }
+    handleChange(mql)
+    mql.addEventListener('change', handleChange)
+    return () => mql.removeEventListener('change', handleChange)
+  }, [])
 
   if (resources.length === 0) {
-    return (
-      <NoImages />
-    );
+    return <NoImages />
   }
 
   return (
-    <div className="max-lg:space-y-4">
-      <div className="lg:hidden w-full h-auto flex justify-end items-center space-x-2">
+    <div className='max-lg:space-y-4'>
+      <div className='lg:hidden w-full h-auto flex justify-end items-center space-x-2'>
         <Switch
           checked={showButtons}
-          className="enabled:bg-whiteText "
+          className='enabled:bg-whiteText '
           onCheckedChange={(checked) => setShowButtons(checked)}
         />
         <button
-          type="button"
+          type='button'
           onClick={() => setShowButtons(!showButtons)}
-          className="text-base hover:cursor-pointer"
+          className='text-base hover:cursor-pointer'
         >
           Show buttons
         </button>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4'>
         {resources.map((resource) => (
           <ImageCard
             key={resource.public_id}
@@ -61,5 +58,5 @@ export default function ImageGrid({ resources, onDelete }: ImageGridProps) {
         ))}
       </div>
     </div>
-  );
+  )
 }

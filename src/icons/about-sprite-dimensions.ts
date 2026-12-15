@@ -38,4 +38,4 @@ export const ABOUT_ICON_DIMENSIONS: Record<string, { width: number; height: numb
   Rock: { width: 106, height: 106 },
   Sport: { width: 106, height: 106 },
   VideoGames: { width: 106, height: 106 },
-};
+}

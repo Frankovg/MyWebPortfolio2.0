@@ -1,68 +1,60 @@
-"use client";
+'use client'
 
-import {
-  ColumnFiltersState,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getSortedRowModel,
-  SortingState,
-  useReactTable,
-} from "@tanstack/react-table";
-import dynamic from "next/dynamic";
-import { useState } from "react";
+import { type ColumnFiltersState, type SortingState, useTable } from '@tanstack/react-table'
+import dynamic from 'next/dynamic'
+import { useState } from 'react'
 
-import { TabsContent } from "@/components/ui/tabs";
-import { ICategoryWithProjectsAdmin } from "@/lib/types";
-import { useProjectStore } from "@/stores/use-project-store";
+import { TabsContent } from '@/components/ui/tabs'
+import { ICategoryWithProjectsAdmin } from '@/lib/types'
+import { useProjectStore } from '@/stores/use-project-store'
 
-import { portfolioColumns } from "./portfolio-columns";
-import PortfolioTable from "./portfolio-table";
-import PortfolioTableTools from "./portfolio-table-tools";
+import { portfolioColumns } from './portfolio-columns'
+import PortfolioTable from './portfolio-table'
+import { portfolioTableFeatures } from './portfolio-table-features'
+import PortfolioTableTools from './portfolio-table-tools'
 
-const DeleteModal = dynamic(
-  () => import("@/components/admin/delete-modal"),
-  {
-    ssr: false,
-  }
-);
+const DeleteModal = dynamic(() => import('@/components/admin/delete-modal'), {
+  ssr: false,
+})
 
 type PortfolioContentProps = {
-  content: ICategoryWithProjectsAdmin;
-};
+  content: ICategoryWithProjectsAdmin
+}
 
 const initialModalState = {
   isOpen: false,
-  projectId: "",
-  categoryId: "",
-};
+  projectId: '',
+  categoryId: '',
+}
 
 function PortfolioContent({ content }: PortfolioContentProps) {
-  const [sorting, setSorting] = useState<SortingState>([]);
-  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-  const [globalFilter, setGlobalFilter] = useState<string>("");
-  const [deleteModal, setDeleteModal] = useState(initialModalState);
+  const [sorting, setSorting] = useState<SortingState>([])
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
+  const [globalFilter, setGlobalFilter] = useState<string>('')
+  const [deleteModal, setDeleteModal] = useState(initialModalState)
 
-  const handleDeleteProject = useProjectStore((state) => state.handleDeleteProject);
+  const handleDeleteProject = useProjectStore((state) => state.handleDeleteProject)
 
   const handleOpenDeleteModal = (projectId: string, categoryId: string) => {
     setDeleteModal({
       isOpen: true,
       projectId,
       categoryId,
-    });
-  };
+    })
+  }
 
   const handleCloseDeleteModal = () => {
-    setDeleteModal(initialModalState);
-  };
+    setDeleteModal(initialModalState)
+  }
 
   const handleDelete = async () => {
-    await handleDeleteProject(deleteModal.projectId, deleteModal.categoryId);
-  };
+    await handleDeleteProject(deleteModal.projectId, deleteModal.categoryId)
+  }
 
-  const columns = portfolioColumns(handleOpenDeleteModal);
+  const columns = portfolioColumns(handleOpenDeleteModal)
 
-  const table = useReactTable({
+  const table = useTable({
+    features: portfolioTableFeatures,
     data: content.projects,
     columns,
     onSortingChange: setSorting,
@@ -72,23 +64,18 @@ function PortfolioContent({ content }: PortfolioContentProps) {
       globalFilter,
     },
     enableColumnFilters: true,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
     onColumnFiltersChange: setColumnFilters,
     onGlobalFilterChange: setGlobalFilter,
     globalFilterFn: (row, _, filterValue) => {
-      const searchValue = String(filterValue).toLowerCase();
-      const title = String(row.getValue("title") || "").toLowerCase();
-      const company = String(row.getValue("company") || "").toLowerCase();
-      const client = String(row.getValue("client") || "").toLowerCase();
+      const searchValue = String(filterValue).toLowerCase()
+      const title = String(row.getValue('title') || '').toLowerCase()
+      const company = String(row.getValue('company') || '').toLowerCase()
+      const client = String(row.getValue('client') || '').toLowerCase()
       return (
-        title.includes(searchValue) ||
-        company.includes(searchValue) ||
-        client.includes(searchValue)
-      );
+        title.includes(searchValue) || company.includes(searchValue) || client.includes(searchValue)
+      )
     },
-  });
+  })
 
   return (
     <>
@@ -99,12 +86,12 @@ function PortfolioContent({ content }: PortfolioContentProps) {
       <DeleteModal
         close={handleCloseDeleteModal}
         isOpen={deleteModal.isOpen}
-        title="Are you sure you want to delete this project?"
-        subtitle="This action cannot be undone."
+        title='Are you sure you want to delete this project?'
+        subtitle='This action cannot be undone.'
         deleteFile={handleDelete}
       />
     </>
-  );
+  )
 }
 
-export default PortfolioContent;
+export default PortfolioContent

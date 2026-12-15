@@ -1,15 +1,15 @@
-"use client";
+'use client'
 
-import { toast } from "sonner";
-import { create } from "zustand";
+import { toast } from 'sonner'
+import { create } from 'zustand'
 
-import { FALLBACK_IMG } from "@/lib/constants";
-import { Action } from "@/lib/types";
+import { FALLBACK_IMG } from '@/lib/constants'
+import { Action } from '@/lib/types'
 
-import { useDownloadsStore } from "./use-downloads-store";
+import { useAdminDownloadsStore } from './use-admin-downloads-store'
 
-import type { Download } from "@/generated/prisma/client";
-import type { TDownloadForm } from "@/lib/validations";
+import type { Download } from '@/generated/prisma/client'
+import type { TDownloadForm } from '@/lib/validations'
 import type {
   Control,
   FieldErrors,
@@ -17,36 +17,36 @@ import type {
   UseFormRegister,
   UseFormTrigger,
   UseFormWatch,
-} from "react-hook-form";
+} from 'react-hook-form'
 
 type DownloadFormState = {
-  isPending: boolean;
-  download: Download | undefined;
-  register: UseFormRegister<TDownloadForm> | null;
-  control: Control<TDownloadForm> | null;
-  errors: FieldErrors<TDownloadForm>;
-  watch: UseFormWatch<TDownloadForm> | null;
-  getValues: UseFormGetValues<TDownloadForm> | null;
-  trigger: UseFormTrigger<TDownloadForm> | null;
-};
+  isPending: boolean
+  download: Download | undefined
+  register: UseFormRegister<TDownloadForm> | null
+  control: Control<TDownloadForm> | null
+  errors: FieldErrors<TDownloadForm>
+  watch: UseFormWatch<TDownloadForm> | null
+  getValues: UseFormGetValues<TDownloadForm> | null
+  trigger: UseFormTrigger<TDownloadForm> | null
+}
 
 type DownloadFormActions = {
-  setIsPending: (isPending: boolean) => void;
-  setDownload: (download: Download | undefined) => void;
+  setIsPending: (isPending: boolean) => void
+  setDownload: (download: Download | undefined) => void
   setFormMethods: (methods: {
-    register: UseFormRegister<TDownloadForm>;
-    control: Control<TDownloadForm>;
-    errors: FieldErrors<TDownloadForm>;
-    watch: UseFormWatch<TDownloadForm>;
-    getValues: UseFormGetValues<TDownloadForm>;
-    trigger: UseFormTrigger<TDownloadForm>;
-  }) => void;
-  setErrors: (errors: FieldErrors<TDownloadForm>) => void;
-  onSubmit: (actionType: Action) => Promise<void>;
-  reset: () => void;
-};
+    register: UseFormRegister<TDownloadForm>
+    control: Control<TDownloadForm>
+    errors: FieldErrors<TDownloadForm>
+    watch: UseFormWatch<TDownloadForm>
+    getValues: UseFormGetValues<TDownloadForm>
+    trigger: UseFormTrigger<TDownloadForm>
+  }) => void
+  setErrors: (errors: FieldErrors<TDownloadForm>) => void
+  onSubmit: (actionType: Action) => Promise<void>
+  reset: () => void
+}
 
-type DownloadFormStore = DownloadFormState & DownloadFormActions;
+type DownloadFormStore = DownloadFormState & DownloadFormActions
 
 const initialState: DownloadFormState = {
   isPending: false,
@@ -57,7 +57,7 @@ const initialState: DownloadFormState = {
   watch: null,
   getValues: null,
   trigger: null,
-};
+}
 
 export const useDownloadFormStore = create<DownloadFormStore>((set, get) => ({
   ...initialState,
@@ -79,42 +79,42 @@ export const useDownloadFormStore = create<DownloadFormStore>((set, get) => ({
   setErrors: (errors) => set({ errors }),
 
   onSubmit: async (actionType) => {
-    const { trigger, getValues, download } = get();
+    const { trigger, getValues, download } = get()
 
     if (!trigger || !getValues) {
-      if (process.env.NODE_ENV === "development") {
-        console.error("Form methods not initialized");
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Form methods not initialized')
       }
-      return;
+      return
     }
 
-    set({ isPending: true });
+    set({ isPending: true })
 
     try {
-      const result = await trigger();
+      const result = await trigger()
       if (!result) {
         const errorMessage =
-          "Form validation failed. Please check the highlighted fields and try again.";
-        toast.error(errorMessage);
-        console.warn(errorMessage);
-        return;
+          'Form validation failed. Please check the highlighted fields and try again.'
+        toast.error(errorMessage)
+        console.warn(errorMessage)
+        return
       }
 
-      const downloadValues = getValues();
+      const downloadValues = getValues()
 
-      downloadValues.imageUrl = downloadValues.imageUrl || FALLBACK_IMG;
+      downloadValues.imageUrl = downloadValues.imageUrl || FALLBACK_IMG
 
-      const { addNewFile, handleEditFile } = useDownloadsStore.getState();
+      const { addNewFile, handleEditFile } = useAdminDownloadsStore.getState()
 
-      if (actionType === "add") {
-        await addNewFile(downloadValues);
-      } else if (actionType === "edit") {
-        await handleEditFile(download?.id ?? "", downloadValues);
+      if (actionType === 'add') {
+        await addNewFile(downloadValues)
+      } else if (actionType === 'edit') {
+        await handleEditFile(download?.id ?? '', downloadValues)
       }
     } finally {
-      set({ isPending: false });
+      set({ isPending: false })
     }
   },
 
   reset: () => set(initialState),
-}));
+}))

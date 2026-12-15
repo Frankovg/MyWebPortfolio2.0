@@ -1,32 +1,32 @@
-import { Metadata } from "next";
-import Image from "next/image";
+import { Metadata } from 'next'
 
-import BannerContainer from "@/components/banner-container";
-import H4 from "@/components/primitives/h4";
-import Section from "@/components/section";
+import H4 from '@/components/primitives/h4'
+import Section from '@/components/section'
 
-import { ABOUT_ME, ABOUT_ME_BANNER } from "./constants/constants";
+import AboutMeBanner from './components/about-me-banner'
+import { ABOUT_ME, ABOUT_ME_BANNER } from './constants/constants'
 
-export const dynamic = "force-static";
-export const revalidate = 86400;
+export const dynamic = 'force-static'
+export const revalidate = 86400
 
 export const metadata: Metadata = {
-  title: "About Me",
-  description: "Full-stack developer with a background in Industrial Design. From Argentina to Australia to Spain, blending creativity with code to build meaningful digital experiences.",
+  title: 'About Me',
+  description:
+    'Full-stack developer with a background in Industrial Design. From Argentina to Australia to Spain, blending creativity with code to build meaningful digital experiences.',
   alternates: {
-    canonical: "https://franamoroso.com/about-me",
+    canonical: 'https://franamoroso.com/about-me',
   },
   openGraph: {
-    title: "Franco Gabriel Amoroso",
-    description: "Hi! This is my Web-Portfolio, I hope you like it!",
-    url: "https://franamoroso.com/about-me",
-    type: "website",
+    title: 'Franco Gabriel Amoroso',
+    description: 'Hi! This is my Web-Portfolio, I hope you like it!',
+    url: 'https://franamoroso.com/about-me',
+    type: 'website',
     images: [
       {
         url: ABOUT_ME_BANNER,
         width: 1200,
         height: 630,
-        alt: "Franco Gabriel Amoroso - Full-Stack Developer & Designer",
+        alt: 'Franco Gabriel Amoroso - Full-Stack Developer & Designer',
       },
     ],
   },
@@ -34,24 +34,13 @@ export const metadata: Metadata = {
 
 export default function AboutMe() {
   return (
-    <Section id="about-me">
-      <BannerContainer>
-        <Image
-          src={ABOUT_ME_BANNER}
-          alt={ABOUT_ME["alt"]}
-          className="object-cover md:object-contain w-auto md:w-full h-full md:h-auto opacity-70"
-          width={0}
-          height={0}
-          sizes={"100%"}
-          quality={50}
-          preload
-        />
-      </BannerContainer>
+    <Section id='about-me'>
+      <AboutMeBanner />
       <H4>About me</H4>
-      <div className="max-w-am flex flex-col gap-4 text-base lg:text-xl font-light leading-7 lg:leading-8">
-        <p>{ABOUT_ME["paragraph1"]}</p>
-        <p>{ABOUT_ME["paragraph2"]}</p>
+      <div className='max-w-am flex flex-col gap-4 text-base lg:text-xl font-light leading-7 lg:leading-8'>
+        <p>{ABOUT_ME['paragraph1']}</p>
+        <p>{ABOUT_ME['paragraph2']}</p>
       </div>
     </Section>
-  );
+  )
 }
