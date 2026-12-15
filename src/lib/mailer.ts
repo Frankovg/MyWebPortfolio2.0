@@ -37,9 +37,10 @@ export async function sendMail(mail: SendMailProps) {
   const validateEmail = emailSchema.safeParse(mail)
   if (!validateEmail.success) {
     console.error('Invalid mail data.', validateEmail.error)
+    return
   }
 
-  const { email, subject, text, html } = mail
+  const { email, subject, text, html } = validateEmail.data
 
   let isVerified: boolean
   try {

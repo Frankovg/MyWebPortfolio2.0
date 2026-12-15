@@ -2,6 +2,7 @@
 
 import { sendMail } from '@/lib/mailer'
 import { isTurnstileEnabled, verifyTurnstile } from '@/lib/turnstile'
+import { emailSchema } from '@/lib/validations'
 
 type SubmitContactFormProps = {
   email: string
@@ -13,7 +14,7 @@ type SubmitContactFormProps = {
 
 type SubmitContactFormResult = {
   messageId?: string
-  error?: 'turnstile_failed' | 'send_failed'
+  error?: 'invalid_data' | 'turnstile_failed' | 'send_failed'
 }
 
 export async function submitContactForm(
@@ -23,6 +24,16 @@ export async function submitContactForm(
     return { messageId: 'sent' }
   }
 
+  // Validate before spending a Turnstile verification or an SMTP round-trip
+  const validatedMail = emailSchema.safeParse({
+    email: data.email,
+    subject: data.subject,
+    text: data.text,
+  })
+  if (!validatedMail.success) {
+    return { error: 'invalid_data' }
+  }
+
   if (isTurnstileEnabled()) {
     const result = await verifyTurnstile(data.turnstileToken || '')
     if (!result.success) {
@@ -30,11 +41,7 @@ export async function submitContactForm(
     }
   }
 
-  const result = await sendMail({
-    email: data.email,
-    subject: data.subject,
-    text: data.text,
-  })
+  const result = await sendMail(validatedMail.data)
 
   if (result?.messageId) {
     return { messageId: result.messageId }

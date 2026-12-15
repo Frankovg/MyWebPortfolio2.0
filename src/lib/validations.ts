@@ -79,9 +79,10 @@ export const emailSchema = z.object({
       error: (issue) => (issue.input === undefined ? required_error : valid_email_address),
     })
     .min(1, { error: value_too_short_error }),
-  sendTo: z.string().optional(),
-  subject: z.string().min(1, { error: value_too_short_error }),
-  text: z.string().trim().min(10, { error: value_too_short_error_10 }).max(1000),
+  subject: z.string().min(1, { error: value_too_short_error }).max(300),
+  // The mail body wraps the 1000-char form message with the sender's name and email,
+  // so it needs headroom above the contact form's message limit
+  text: z.string().trim().min(10, { error: value_too_short_error_10 }).max(1500),
   html: z.string().optional(),
 })
 
