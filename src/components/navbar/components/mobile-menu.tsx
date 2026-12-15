@@ -1,81 +1,119 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
-import { SOCIAL_ICONS } from "@/lib/client-constants";
-import { ROUTES } from "@/lib/constants";
+import { X } from '@/icons/lucide';
+import { SOCIAL_ICONS } from '@/lib/client-constants';
+import { ROUTES } from '@/lib/constants';
+import { cn } from '@/lib/utils';
 
-import DownloadLinks from "../../download-links";
-import { Sheet, SheetContent, SheetDescription, SheetTitle } from "../../ui/sheet";
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from '../../ui/sheet';
+
+import { MobileMenuDownloads } from './mobile-menu-downloads';
 
 type MobileMenuProps = {
   open: boolean;
   close: VoidFunction;
 };
 
+// Sections that live on the home page and are reached by anchor
+const HOME_SECTIONS = new Set(['projects', 'tech-stack']);
+
 function MobileMenu({ open, close }: MobileMenuProps) {
-  const [isMobile, setIsMobile] = useState(false);
-  const linkStyles =
-    "whitespace-nowrap transition-colors duration-300 ease-in-out hover:text-white";
+  const pathname = usePathname();
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.matchMedia("(max-width: 640px)").matches);
-    };
-
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+  const handleOpenChange = (isOpen: boolean) => {
+    if (!isOpen) close();
+  };
 
   return (
-    <Sheet open={open} onOpenChange={close}>
-      <SheetTitle className="sr-only">Menu</SheetTitle>
-      <SheetDescription className="sr-only">
-        Navigation menu with links to all pages and social profiles
-      </SheetDescription>
+    <Sheet open={open} onOpenChange={handleOpenChange}>
       <SheetContent
-        side={isMobile ? "right" : "top"}
-        className="max-sm:w-screen [&_svg]:w-6 [&_svg]:h-6 [&_button]:focus:ring-softGrey max-sm:border-none border-primary pt-[10vh] sm:pt-12 px-8 pb-8 bg-background"
+        side='right'
+        hideCloseButton
+        className='flex w-full flex-col gap-0 border-l border-softGrey bg-background p-0 sm:max-w-md'
       >
-        <div className="w-full h-full overflow-y-auto flex flex-col justify-between">
-          <ul className="w-full h-fit text-right sm:text-left max-sm:space-y-5 text-2xl flex max-sm:flex-col max-sm:pr-4 flex-row sm:gap-6 sm:items-center sm:justify-center flex-wrap">
-            {ROUTES.map((route) => {
-              const scrollLink = route.path === "projects" || route.path === "tech-stack"
-              return (
-                <li key={route.path}>
-                  <Link
-                    href={scrollLink ? `/home#${route.path}` : `/${route.path}`}
-                    onClick={close}
-                    className={linkStyles}
+        <header className='flex items-center justify-between border-b border-softGrey px-6 py-4'>
+          <SheetTitle className='text-base font-medium text-whiteText'>Menu</SheetTitle>
+          <SheetDescription className='sr-only'>
+            Links to every page, the CV download and social profiles
+          </SheetDescription>
+          <SheetClose
+            aria-label='Close menu'
+            className='flex size-10 items-center justify-center rounded-full border border-whiteText/40 text-white transition-colors duration-200 hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+          >
+            <X aria-hidden='true' className='size-5' />
+          </SheetClose>
+        </header>
+
+        {/* Links sit top-right (thumb reach for right-handed use); the CV card is pinned to the bottom */}
+        <div className='flex flex-1 flex-col overflow-y-auto px-6 pt-6'>
+          <nav aria-label='Main'>
+            <ul className='flex flex-col items-end space-y-1 text-right'>
+              {ROUTES.map((route, index) => {
+                const href = HOME_SECTIONS.has(route.path) ? `/home#${route.path}` : `/${route.path}`;
+                const isCurrent = !HOME_SECTIONS.has(route.path) && pathname === `/${route.path}`;
+
+                return (
+                  <li
+                    key={route.path}
+                    className='motion-safe:animate-slide-up motion-safe:opacity-0'
+                    style={{ animationDelay: `${80 + index * 50}ms`, animationDuration: '400ms' }}
                   >
-                    {route.label}
-                  </Link>
-                </li>
-              )
-            })}
-            <li>
-              <Link href="/contact" className={linkStyles} onClick={close}>
-                Contact
-              </Link>
-            </li>
-            <li>
-              <div className="max-sm:border-b sm:border-r sm:h-8 border-solid border-primary" />
-            </li>
+                    <Link
+                      href={href}
+                      onClick={close}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      className={cn(
+                        'group flex items-center rounded-md py-2 text-3xl font-semibold tracking-tight transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                        isCurrent ? 'text-primary' : 'text-whiteText hover:text-white'
+                      )}
+                    >
+                      {route.label}
+                      <span
+                        aria-hidden='true'
+                        className={cn(
+                          'h-0.5 bg-primary transition-all duration-200',
+                          isCurrent ? 'ml-3 w-5' : 'ml-0 w-0 group-hover:ml-3 group-hover:w-3'
+                        )}
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className='mt-auto pt-10 pb-6'>
+            <MobileMenuDownloads onSelect={close} />
+          </div>
+        </div>
+
+        <footer className='flex items-center gap-3 border-t border-softGrey px-6 py-4'>
+          <ul className='flex items-center gap-2'>
             {SOCIAL_ICONS.map((socialIcon) => (
               <li key={socialIcon.value}>
-                <a href={socialIcon.href || "#"} target="_blank" className={linkStyles}>
-                  {socialIcon.name}
+                <a
+                  href={socialIcon.href || '#'}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  aria-label={socialIcon.name}
+                  className='flex size-11 items-center justify-center rounded-full border border-whiteText/40 transition-colors duration-200 hover:border-primary hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+                >
+                  <socialIcon.icon aria-hidden='true' />
                 </a>
               </li>
             ))}
           </ul>
-          <div className="flex flex-row gap-6 w-full h-full items-center justify-center sm:pt-16 max-sm:pr-4 max-sm:pt-5">
-            <DownloadLinks />
-          </div>
-        </div>
+          <Link
+            href='/contact'
+            onClick={close}
+            className='ml-auto flex h-11 items-center rounded-sm bg-primary px-5 font-semibold text-darkPrimary transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+          >
+            Let&apos;s connect
+          </Link>
+        </footer>
       </SheetContent>
     </Sheet>
   );
