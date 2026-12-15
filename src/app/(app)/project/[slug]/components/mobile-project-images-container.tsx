@@ -37,7 +37,7 @@ function MobileProjectImagesContainer({ images }: ProjectImagesContainerProps) {
                 className='w-full h-full object-contain'
                 width={0}
                 height={0}
-                sizes={'100%'}
+                sizes='100vw'
                 quality={40}
               />
             </button>

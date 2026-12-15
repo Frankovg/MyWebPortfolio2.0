@@ -3,7 +3,10 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
 
 export async function proxy(request: NextRequest) {
+  // Bypass the cookie cache so this agrees with checkAuth(); otherwise a revoked session
+  // would bounce between /admin and /login until the cache expires
   const session = await auth.api.getSession({
+    query: { disableCookieCache: true },
     headers: request.headers,
   })
 

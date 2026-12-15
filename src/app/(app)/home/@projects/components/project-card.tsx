@@ -38,7 +38,7 @@ function ProjectCard({ project, showCategoryBadge = false, className }: ProjectC
           alt={project.title}
           width={0}
           height={0}
-          sizes={'100%'}
+          sizes='(min-width: 1320px) 430px, (min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw'
           quality={50}
         />
       </div>

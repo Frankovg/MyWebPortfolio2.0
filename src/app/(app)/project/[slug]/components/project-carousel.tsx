@@ -117,7 +117,7 @@ function ProjectCarousel({ images }: ProjectCarouselProps) {
             alt={`Carousel Main Image ${index + 1}`}
             width={0}
             height={0}
-            sizes={'100%'}
+            sizes='(min-width: 1320px) 752px, (min-width: 1100px) 58vw, 100vw'
             quality={50}
             loading={index === 0 ? 'eager' : 'lazy'}
             onLoad={index === 0 ? () => setFirstImageLoaded(true) : undefined}
@@ -142,7 +142,7 @@ function ProjectCarousel({ images }: ProjectCarouselProps) {
             alt={`Carousel Thumbnail Image ${index + 1}`}
             width={0}
             height={0}
-            sizes={'100%'}
+            sizes='(min-width: 1320px) 188px, (min-width: 1100px) 15vw, 25vw'
             quality={50}
           />
         </CarouselItem>
@@ -183,7 +183,7 @@ function ProjectCarousel({ images }: ProjectCarouselProps) {
               className='w-auto h-full object-contain mx-auto'
               width={0}
               height={0}
-              sizes={'100%'}
+              sizes='100vw'
               quality={60}
               onLoadStart={() => setDialogImageLoading(true)}
               onLoad={() => setDialogImageLoading(false)}
