@@ -4,22 +4,17 @@ import AdminPageTitle from '@/components/admin/admin-page-title'
 import AdminSection from '@/components/admin/admin-section'
 import { ChangePasswordForm } from '@/components/admin/change-password-form'
 import MainHeader from '@/components/admin/main-header'
-import { getUsersAdmin } from '@/lib/server-utils-admin'
 
 import Loading from './loading'
 
 export const dynamic = 'force-dynamic'
 
-async function ChangePassword() {
+function ChangePassword() {
   const breadcrumbLinks = [
     {
       name: 'Change password',
     },
   ]
-
-  const users = await getUsersAdmin()
-
-  if (!users) throw new Error('Error fetching users.')
 
   return (
     <>
