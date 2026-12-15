@@ -22,7 +22,7 @@ export const ProjectFormImagesViewer = ({
         className='w-full h-full object-cover'
         width={0}
         height={0}
-        sizes={'100%'}
+        sizes='(min-width: 640px) 168px, 100vw'
         quality={40}
         fallbackSrc='/images/error-placeholder.svg'
       />

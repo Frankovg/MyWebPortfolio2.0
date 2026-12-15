@@ -38,7 +38,9 @@ function ProjectCard({ project, showCategoryBadge = false, className }: ProjectC
           alt={project.title}
           width={0}
           height={0}
-          sizes='(min-width: 1320px) 430px, (min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw'
+          cropAspectRatio='16:9'
+          // The box is 250px tall, so a 16:9 crop covering it is never narrower than 444px.
+          sizes='(min-width: 1320px) 444px, (min-width: 1280px) 35vw, (min-width: 900px) 50vw, (min-width: 768px) 444px, (min-width: 444px) 100vw, 444px'
           quality={50}
         />
       </div>

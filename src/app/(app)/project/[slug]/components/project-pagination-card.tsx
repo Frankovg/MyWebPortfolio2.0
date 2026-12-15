@@ -48,7 +48,9 @@ function ProjectPaginationCard({ project, type }: ProjectPaginationCardProps) {
           alt={project?.title}
           width={0}
           height={0}
-          sizes={'100%'}
+          cropAspectRatio='16:9'
+          // The box is 200px tall (150px at 800-929px), so a 16:9 crop covering it needs ~356px.
+          sizes='(min-width: 550px) 356px, (min-width: 356px) 100vw, 356px'
           quality={50}
         />
       </div>
