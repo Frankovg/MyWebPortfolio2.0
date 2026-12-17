@@ -5,6 +5,7 @@ import { Metadata } from 'next'
 import { Readex_Pro as FontSans } from 'next/font/google'
 import { Toaster } from 'sonner'
 
+import { AnimatedBackground } from '@/components/animated-background'
 import { DownloadsInitializer } from '@/components/downloads-initializer'
 import { ProgressBar } from '@/components/progress-bar'
 import { getPublicDownloads } from '@/lib/server-utils-public'
@@ -83,7 +84,12 @@ export default async function RootLayout({
   })
 
   return (
-    <html lang='en' suppressHydrationWarning data-scroll-behavior='smooth'>
+    <html
+      lang='en'
+      suppressHydrationWarning
+      data-scroll-behavior='smooth'
+      className='bg-background'
+    >
       <body
         className={cn(
           'text-sm min-h-screen text-whiteText relative font-sans antialiased',
@@ -91,7 +97,7 @@ export default async function RootLayout({
         )}
       >
         <ProgressBar />
-        <div className='absolute inset-0 bg-linear-to-br to-darkPrimary via-background from-darkGrey animate-gradient bg-size-[400%_400%] z-0' />
+        <AnimatedBackground />
         <div className='relative flex flex-col min-h-screen w-full z-10'>
           <DownloadsInitializer downloads={downloads}>{children}</DownloadsInitializer>
           <Toaster
