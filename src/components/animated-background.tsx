@@ -12,9 +12,9 @@ export function AnimatedBackground() {
       className='pointer-events-none fixed inset-0 z-0 overflow-hidden bg-background contain-strict'
     >
       {/* Aurora blobs: soft radial glows in the brand colors */}
-      <div className='absolute top-[-30vmax] left-[-20vmax] size-[70vmax] bg-radial from-primary/15 to-transparent to-70% mix-blend-screen will-change-transform animate-aurora-a motion-reduce:animate-none' />
-      <div className='absolute right-[-25vmax] bottom-[-35vmax] size-[65vmax] bg-radial from-secondary/10 to-transparent to-70% mix-blend-screen will-change-transform animate-aurora-b motion-reduce:animate-none' />
-      <div className='absolute top-[15vmax] left-[20vmax] size-[55vmax] bg-radial from-[#1fa37f]/20 to-transparent to-70% mix-blend-screen will-change-transform animate-aurora-c motion-reduce:animate-none' />
+      <div className='absolute top-[-30vmax] left-[-20vmax] size-[70vmax] bg-radial from-primary/15 to-transparent to-40% mix-blend-screen will-change-transform animate-aurora-a motion-reduce:animate-none' />
+      <div className='absolute right-[-25vmax] bottom-[-35vmax] size-[65vmax] bg-radial from-secondary/10 to-transparent to-40% mix-blend-screen will-change-transform animate-aurora-b motion-reduce:animate-none' />
+      <div className='absolute top-[15vmax] left-[20vmax] size-[55vmax] bg-radial from-[#1fa37f]/20 to-transparent to-30% mix-blend-screen will-change-transform animate-aurora-c motion-reduce:animate-none' />
 
       {/* Blueprint grid, slowly drifting down and faded out from the top */}
       <div className='absolute inset-0 mask-radial-at-top mask-radial-from-10% mask-radial-to-75%'>
