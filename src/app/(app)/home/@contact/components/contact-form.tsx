@@ -97,7 +97,7 @@ function ContactForm() {
           </div>
 
           <div className='flex flex-col md:flex-row gap-3'>
-            <div className='space-y-1 w-full'>
+            <div className='w-full'>
               <RequiredInputLabel htmlFor='first_name' label='First name' />
               <Input
                 className='bg-transparent'
@@ -107,9 +107,13 @@ function ContactForm() {
                 aria-describedby={errors.first_name ? 'first_name-error' : undefined}
                 {...register('first_name')}
               />
-              <FormFieldError id='first_name-error' message={errors.first_name?.message} />
+              <FormFieldError
+                id='first_name-error'
+                message={errors.first_name?.message}
+                className='block mt-1'
+              />
             </div>
-            <div className='space-y-1 w-full'>
+            <div className='w-full'>
               <RequiredInputLabel htmlFor='last_name' label='Last name' />
               <Input
                 className='bg-transparent'
@@ -119,12 +123,16 @@ function ContactForm() {
                 aria-describedby={errors.last_name ? 'last_name-error' : undefined}
                 {...register('last_name')}
               />
-              <FormFieldError id='last_name-error' message={errors.last_name?.message} />
+              <FormFieldError
+                id='last_name-error'
+                message={errors.last_name?.message}
+                className='block mt-1'
+              />
             </div>
           </div>
 
           <div className='flex flex-col md:flex-row gap-3'>
-            <div className='space-y-1 w-full'>
+            <div className='w-full'>
               <Label htmlFor='phone'>Phone number</Label>
               <Input
                 className='bg-transparent'
@@ -135,9 +143,13 @@ function ContactForm() {
                 aria-describedby={errors.phone ? 'phone-error' : undefined}
                 {...register('phone')}
               />
-              <FormFieldError id='phone-error' message={errors.phone?.message} />
+              <FormFieldError
+                id='phone-error'
+                message={errors.phone?.message}
+                className='block mt-1'
+              />
             </div>
-            <div className='space-y-1 w-full'>
+            <div className='w-full'>
               <RequiredInputLabel htmlFor='email' label='Email' />
               <Input
                 className='bg-transparent'
@@ -148,11 +160,15 @@ function ContactForm() {
                 aria-describedby={errors.email ? 'email-error' : undefined}
                 {...register('email')}
               />
-              <FormFieldError id='email-error' message={errors.email?.message} />
+              <FormFieldError
+                id='email-error'
+                message={errors.email?.message}
+                className='block mt-1'
+              />
             </div>
           </div>
 
-          <div className='space-y-1'>
+          <div>
             <RequiredInputLabel htmlFor='message' label='Message' />
             <Textarea
               className='bg-transparent min-h-36'
@@ -163,8 +179,14 @@ function ContactForm() {
               {...register('message')}
               defaultValue={isAnAccountRequest ? ACCOUNT_REQUEST_MESSAGE : ''}
             />
-            <p className='text-sm text-muted-foreground'>También puedes escribirme en español.</p>
-            <FormFieldError id='message-error' message={errors.message?.message} />
+            <p className='mt-1 text-sm text-muted-foreground'>
+              También puedes escribirme en español.
+            </p>
+            <FormFieldError
+              id='message-error'
+              message={errors.message?.message}
+              className='block mt-1'
+            />
           </div>
 
           <div className='py-2'>
