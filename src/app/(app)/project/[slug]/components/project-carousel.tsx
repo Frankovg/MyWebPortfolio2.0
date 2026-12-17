@@ -1,6 +1,6 @@
 'use client'
 
-import { DialogDescription, DialogTrigger } from '@radix-ui/react-dialog'
+import { DialogDescription } from '@radix-ui/react-dialog'
 import Image from 'next/image'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
@@ -9,6 +9,7 @@ import { Spinner } from '@/components/primitives/spinner'
 import { ProjectCarouselSkeleton } from '@/components/skeletons/project-carousel-skeleton'
 import { type CarouselApi, CarouselItem } from '@/components/ui/carousel'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
+import { useCloseOnBack } from '@/hooks/use-close-on-back'
 import { FALLBACK_IMG } from '@/lib/client-constants'
 
 import CarouselThumbnail from './carousel-thumbnail'
@@ -29,6 +30,8 @@ function ProjectCarousel({ images }: ProjectCarouselProps) {
   const [isLoading, setIsLoading] = useState(true)
   const [dialogImageLoading, setDialogImageLoading] = useState(false)
   const [firstImageLoaded, setFirstImageLoaded] = useState(false)
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const closeDialog = useCloseOnBack(isDialogOpen, () => setIsDialogOpen(false))
 
   const carouselContainerRef = useRef<HTMLDivElement>(null)
 
@@ -153,15 +156,16 @@ function ProjectCarousel({ images }: ProjectCarouselProps) {
   return (
     <>
       {isLoading && <ProjectCarouselSkeleton />}
-      <Dialog>
+      <Dialog
+        open={isDialogOpen}
+        onOpenChange={(open) => (open ? setIsDialogOpen(true) : closeDialog())}
+      >
         <div
           ref={carouselContainerRef}
           tabIndex={0}
           className={`relative w-full focus:outline-none ${isLoading ? 'hidden' : ''}`}
         >
-          <DialogTrigger asChild>
-            <ExpanderButton onClick={() => console.warn('Open image')} />
-          </DialogTrigger>
+          <ExpanderButton onClick={() => setIsDialogOpen(true)} />
           <CarouselViewer images={mainImage} setMainApi={setMainApi} />
           <CarouselThumbnail images={thumbnailImages} setThumbnailApi={setThumbnailApi} />
         </div>

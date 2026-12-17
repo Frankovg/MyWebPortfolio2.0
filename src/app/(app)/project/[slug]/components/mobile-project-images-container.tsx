@@ -10,6 +10,7 @@ import {
   DialogPortal,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { useCloseOnBack } from '@/hooks/use-close-on-back'
 
 import type { Gallery } from '@/generated/prisma/client'
 
@@ -19,6 +20,7 @@ type ProjectImagesContainerProps = {
 
 function MobileProjectImagesContainer({ images }: ProjectImagesContainerProps) {
   const [selectedImage, setSelectedImage] = useState<Gallery | null>(null)
+  const closeImage = useCloseOnBack(!!selectedImage, () => setSelectedImage(null))
 
   return (
     <>
@@ -46,7 +48,7 @@ function MobileProjectImagesContainer({ images }: ProjectImagesContainerProps) {
         ))}
       </div>
 
-      <Dialog open={!!selectedImage} onOpenChange={(open) => !open && setSelectedImage(null)}>
+      <Dialog open={!!selectedImage} onOpenChange={(open) => !open && closeImage()}>
         <DialogPortal>
           <DialogOverlay className='bg-black/95' />
           <DialogContent

@@ -69,6 +69,10 @@ pnpm prisma studio       # Visual DB editor (port 5555)
 
 **Linting and formatting**: Oxlint (`.oxlintrc.json`) replaces ESLint; `import/no-cycle` (`maxDepth: 10`) and `import/no-duplicates` run natively. Import order is not a lint rule: oxfmt (`.oxfmtrc.json`) sorts imports as builtin → external → internal (`@/`) → parent → sibling → index → type, with blank lines between groups. oxfmt also enforces single quotes and no semicolons; run `pnpm format` after editing.
 
+**CI (`.github/workflows/ci.yml`) runs, in order:** `pnpm run lint` and `pnpm run format:check` (Lint job), and `pnpm exec jest --ci --forceExit` (Tests job). A PR fails if any of them exits non-zero.
+
+**After every code change, always run `pnpm format` (or at least `pnpm format:check`), `pnpm lint` and the affected tests** before reporting the work as done. Files you touched must have no formatting issues, lint errors or new warnings. Never leave a file unformatted: `format:check` fails CI even for a one-line difference.
+
 ## Sentry (Error Monitoring & Tracing)
 
 **Config files**: `sentry.server.config.ts`, `sentry.edge.config.ts`, `src/instrumentation.ts` (server/edge registration), `src/instrumentation-client.ts` (client init). Init only happens in these files — never re-initialize elsewhere.
